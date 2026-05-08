@@ -185,38 +185,62 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
         : 0;
       const outerR = Math.min(baseR + bumpR, maxRadius);
 
-      // Color: sector base color, lerp toward red with Brandolini risk.
+      // Color: pure sector color (no red shift).
       const baseColor = SECTOR_COLORS[sec] ?? "#6b7280";
       const riskT = Math.min(cum.avgBrandolini / 0.15, 1);
-      const fillColor = riskT > 0.01 ? lerpColor(baseColor, "#ff2222", riskT * 0.5) : baseColor;
 
       const isSelected = selectedSector === sec;
       const isOther = selectedSector && selectedSector !== sec;
 
-      // Draw wedge.
-      ctx.beginPath();
-      ctx.moveTo(
+      // Build wedge path (reused for fill + hatch clip).
+      const wedgePath = new Path2D();
+      wedgePath.moveTo(
         cx + Math.cos(startAngle) * innerRadius,
         cy + Math.sin(startAngle) * innerRadius,
       );
-      ctx.arc(cx, cy, outerR, startAngle, endAngle);
-      ctx.lineTo(
+      wedgePath.arc(cx, cy, outerR, startAngle, endAngle);
+      wedgePath.lineTo(
         cx + Math.cos(endAngle) * innerRadius,
         cy + Math.sin(endAngle) * innerRadius,
       );
-      ctx.arc(cx, cy, innerRadius, endAngle, startAngle, true);
-      ctx.closePath();
+      wedgePath.arc(cx, cy, innerRadius, endAngle, startAngle, true);
+      wedgePath.closePath();
 
-      ctx.fillStyle = fillColor;
+      // Fill wedge with base color.
+      ctx.fillStyle = baseColor;
       ctx.globalAlpha = isOther ? 0.25 : isSelected ? 1.0 : 0.85;
-      ctx.fill();
+      ctx.fill(wedgePath);
       ctx.globalAlpha = 1.0;
+
+      // Hatch overlay for Brandolini risk: diagonal lines, denser = higher risk.
+      if (riskT > 0.02 && cum.count > 0) {
+        ctx.save();
+        ctx.clip(wedgePath);
+        // Spacing: 20px at low risk -> 5px at max risk.
+        const spacing = 20 - riskT * 15;
+        // Line width: 0.5px at low risk -> 2.5px at max risk.
+        const lw = 0.5 + riskT * 2;
+        ctx.strokeStyle = "rgba(255,60,60,0.5)";
+        ctx.lineWidth = lw;
+        ctx.globalAlpha = isOther ? 0.15 : 0.6;
+
+        // Draw diagonal lines across the bounding box of the wedge.
+        const extent = outerR + 10;
+        for (let d = -extent * 2; d < extent * 2; d += spacing) {
+          ctx.beginPath();
+          ctx.moveTo(cx + d, cy - extent);
+          ctx.lineTo(cx + d + extent, cy + extent);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1.0;
+        ctx.restore();
+      }
 
       // Selected highlight border.
       if (isSelected) {
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 2;
-        ctx.stroke();
+        ctx.stroke(wedgePath);
       }
 
       // Sector divider lines.
@@ -583,7 +607,7 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
         )}
 
         {/* Legend */}
-        <div className="absolute top-4 right-4 z-20 flex flex-col gap-1 rounded-lg bg-gray-900/80 border border-gray-800 px-3.5 py-2.5 backdrop-blur-sm min-w-[180px]">
+        <div className="absolute top-4 right-4 z-20 flex flex-col gap-1 rounded-lg bg-gray-900/80 border border-gray-800 px-3.5 py-2.5 backdrop-blur-sm min-w-[200px] max-w-[240px]">
           <span className="text-[10px] uppercase tracking-wider text-gray-500 mb-1">
             Epistemic States
           </span>
@@ -598,12 +622,28 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
           ))}
           <div className="border-t border-gray-700 my-1" />
           <span className="text-[10px] uppercase tracking-wider text-gray-500 mb-0.5">
-            Encoding
+            How to read
           </span>
-          <div className="text-[10px] text-gray-500 leading-relaxed">
-            Wedge size = claim count<br />
-            Red shift = Brandolini risk<br />
-            Inner arc = state breakdown
+          <div className="flex flex-col gap-1.5 mt-0.5">
+            <div className="flex items-start gap-2 text-[10px]">
+              <span className="w-3 h-3 rounded-sm flex-shrink-0 mt-0.5 bg-gray-500" />
+              <span className="text-gray-400">Larger wedge = more claims in this domain</span>
+            </div>
+            <div className="flex items-start gap-2 text-[10px]">
+              <span className="w-3 h-3 rounded-sm flex-shrink-0 mt-0.5 relative overflow-hidden bg-gray-500">
+                <span className="absolute inset-0" style={{
+                  background: "repeating-linear-gradient(45deg, transparent, transparent 1px, rgba(255,60,60,0.6) 1px, rgba(255,60,60,0.6) 2px)",
+                }} />
+              </span>
+              <span className="text-gray-400">Hatching = high Brandolini risk (widely cited, weakly supported)</span>
+            </div>
+            <div className="flex items-start gap-2 text-[10px]">
+              <span className="flex gap-px flex-shrink-0 mt-0.5">
+                <span className="w-1.5 h-3 rounded-sm" style={{ backgroundColor: STATE_COLORS["confirmed"] }} />
+                <span className="w-1.5 h-3 rounded-sm" style={{ backgroundColor: STATE_COLORS["refuted"] }} />
+              </span>
+              <span className="text-gray-400">Inner arc shows how claims resolved (confirmed, refuted, qualified)</span>
+            </div>
           </div>
           {(() => {
             const activeClaims = data.claims.filter(
