@@ -19,6 +19,7 @@ class EpistemicState(str, Enum):
 
 
 class Predicate(str, Enum):
+    # AI-specific predicates
     DIAGNOSES = "DIAGNOSES"
     PREDICTS = "PREDICTS"
     DETECTS = "DETECTS"
@@ -26,9 +27,15 @@ class Predicate(str, Enum):
     CLASSIFIES = "CLASSIFIES"
     MATCHES_PERFORMANCE_OF = "MATCHES_PERFORMANCE_OF"
     OUTPERFORMS = "OUTPERFORMS"
+    # Clinical axiom predicates
     TREATS = "TREATS"
     REDUCES = "REDUCES"
     ENABLES = "ENABLES"
+    PREVENTS = "PREVENTS"
+    CAUSES = "CAUSES"
+    INCREASES_RISK = "INCREASES_RISK"
+    IMPROVES = "IMPROVES"
+    WORSENS = "WORSENS"
 
 
 class Hedging(str, Enum):
@@ -73,6 +80,9 @@ class CapabilityType(str, Enum):
     METHOD = "method"
     REGULATORY = "regulatory"
     INFRASTRUCTURE = "infrastructure"
+    TRIAL = "trial"
+    GUIDELINE = "guideline"
+    DIAGNOSTIC = "diagnostic"
 
 
 # Evidence strength lookup
@@ -90,12 +100,21 @@ EVIDENCE_STRENGTH = {
 
 
 class Metrics(BaseModel):
+    # Diagnostic metrics
     sensitivity: Optional[float] = None
     specificity: Optional[float] = None
     auc: Optional[float] = None
     accuracy: Optional[float] = None
     f1: Optional[float] = None
     dice: Optional[float] = None
+    # Clinical trial metrics
+    hazard_ratio: Optional[float] = None
+    odds_ratio: Optional[float] = None
+    relative_risk: Optional[float] = None
+    absolute_risk_reduction: Optional[float] = None
+    nnt: Optional[int] = None  # number needed to treat
+    mortality_rate: Optional[float] = None
+    p_value: Optional[float] = None
     other: Optional[dict] = None
 
 
@@ -127,6 +146,11 @@ class Claim(BaseModel):
     sample_size: Optional[int] = None
     source_sentence: Optional[str] = None
     source_paper_ids: list[str] = Field(default_factory=list)
+    domain: Optional[str] = None
+    acceptance_period: Optional[str] = None
+    landmark_trial: Optional[str] = None
+    landmark_year: Optional[int] = None
+    reversal_summary: Optional[str] = None
     created_at: str = Field(default_factory=lambda: datetime.now().isoformat())
 
 

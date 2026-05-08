@@ -21,7 +21,7 @@ def main():
 
     # 1. Load claims from data/claims.json
     print("\n1. Loading claims from data/claims.json ...")
-    claims_path = "/Users/henry/workspace/temporal-epistemic-graph/data/claims.json"
+    claims_path = "/Users/henry/workspace/temporal-epistemic-graph/data/clinical_claims.json"
     with open(claims_path) as f:
         claims_data = json.load(f)
     print(f"   Loaded {len(claims_data)} claims")

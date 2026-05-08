@@ -14,15 +14,21 @@ def compute_brandolini_score(
     evidence_strength: float,
     testability_date: str | None,
     reference_date: str = "2026-05-07",
+    acceptance_period: str | None = None,
+    landmark_year: int | None = None,
 ) -> float | None:
     """
     Compute Brandolini risk score.
 
-    brandolini_risk = spread * (1 - evidence_strength) * testability_recency
+    brandolini_risk = spread * (1 - evidence_strength) * validation_lag
 
     spread = normalized citation count [0-1]
     evidence_strength = best evidence grade [0-1]
-    testability_recency = exp(-years_since_testable / 3) [0-1]
+    validation_lag = how long the claim was accepted before testing [0-1]
+
+    For clinical claims with acceptance_period and landmark_year, validation_lag
+    is based on the gap between first acceptance and the landmark trial.
+    For other claims, it uses testability_recency = exp(-years_since_testable / tau).
     """
     if not testability_date:
         return None  # still vacuous, not scoreable
@@ -33,16 +39,27 @@ def compute_brandolini_score(
     else:
         spread = 0.0
 
-    # Testability recency
-    try:
-        test_date = date.fromisoformat(testability_date)
-        ref_date = date.fromisoformat(reference_date)
-        years_since = (ref_date - test_date).days / 365.25
-        testability_recency = math.exp(-years_since / 3)
-    except (ValueError, TypeError):
-        testability_recency = 0.5
+    # Validation lag
+    if acceptance_period and landmark_year:
+        # Parse acceptance start year (e.g., "1970-1989" -> 1970)
+        try:
+            start_year = int(acceptance_period.split("-")[0])
+            lag_years = landmark_year - start_year
+            # Normalize: 0-50+ years -> 0-1, sigmoid-like
+            validation_lag = 1 - math.exp(-lag_years / 15)
+        except (ValueError, IndexError):
+            validation_lag = 0.5
+    else:
+        # Fallback: testability recency (for AI claims)
+        try:
+            test_date = date.fromisoformat(testability_date)
+            ref_date = date.fromisoformat(reference_date)
+            years_since = (ref_date - test_date).days / 365.25
+            validation_lag = math.exp(-years_since / 3)
+        except (ValueError, TypeError):
+            validation_lag = 0.5
 
-    score = spread * (1 - evidence_strength) * testability_recency
+    score = spread * (1 - evidence_strength) * validation_lag
     return round(score, 4)
 
 

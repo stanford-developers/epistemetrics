@@ -1,0 +1,1162 @@
+[
+  {
+    "id": "claim-01",
+    "subject": "Class IC antiarrhythmics",
+    "predicate": "REDUCES",
+    "object": "post-MI arrhythmic death",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "hazard_ratio": 3.6,
+      "mortality_rate": 0.078,
+      "p_value": 0.0006
+    },
+    "sample_size": 1498,
+    "source_sentence": "Encainide and flecainide were associated with a 3.6-fold increase in arrhythmic death (7.7% vs 3.0%) in post-MI patients with ventricular ectopy",
+    "source_paper_ids": [
+      "cast-1989"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1987-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "cardiology",
+    "acceptance_period": "1970-1989",
+    "landmark_trial": "CAST",
+    "landmark_year": 1989,
+    "reversal_summary": "CAST found 3.6x increased arrhythmic death; trial stopped early"
+  },
+  {
+    "id": "claim-02",
+    "subject": "routine invasive strategy with PCI",
+    "predicate": "REDUCES",
+    "object": "major cardiovascular events in stable ischemic heart disease",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "hazard_ratio": 0.93,
+      "p_value": 0.34
+    },
+    "sample_size": 5179,
+    "source_sentence": "An initial invasive strategy did not reduce the risk of ischemic cardiovascular events or death compared to an initial conservative strategy in patients with stable coronary disease and moderate or severe ischemia",
+    "source_paper_ids": [
+      "ischemia-2020"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "2000-01-01",
+    "capability_deps": [
+      "cap-03",
+      "cap-09"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "cardiology",
+    "acceptance_period": "1980-2020",
+    "landmark_trial": "ISCHEMIA",
+    "landmark_year": 2020,
+    "reversal_summary": "ISCHEMIA showed no benefit of routine PCI over medical therapy in stable disease"
+  },
+  {
+    "id": "claim-03",
+    "subject": "intensive blood pressure control (SBP <120)",
+    "predicate": "REDUCES",
+    "object": "cardiovascular events and mortality in hypertension",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "hazard_ratio": 0.75,
+      "p_value": 0.001
+    },
+    "sample_size": 9361,
+    "source_sentence": "Targeting a systolic blood pressure of less than 120 mmHg resulted in significantly lower rates of fatal and nonfatal major cardiovascular events and death from any cause",
+    "source_paper_ids": [
+      "sprint-2015"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "1997-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-06"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "cardiology",
+    "acceptance_period": "2015-present",
+    "landmark_trial": "SPRINT",
+    "landmark_year": 2015,
+    "reversal_summary": "SPRINT confirmed 25% reduction in hard cardiovascular events with intensive BP control"
+  },
+  {
+    "id": "claim-04",
+    "subject": "PCI with medical therapy",
+    "predicate": "REDUCES",
+    "object": "death and MI compared to medical therapy alone in stable angina",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "hazard_ratio": 0.87,
+      "p_value": 0.62
+    },
+    "sample_size": 2287,
+    "source_sentence": "PCI did not reduce the risk of death, myocardial infarction, or other major cardiovascular events when added to optimal medical therapy in stable coronary artery disease",
+    "source_paper_ids": [
+      "courage-2007"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1995-01-01",
+    "capability_deps": [
+      "cap-03",
+      "cap-09"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "cardiology",
+    "acceptance_period": "1990-2007",
+    "landmark_trial": "COURAGE",
+    "landmark_year": 2007,
+    "reversal_summary": "COURAGE showed PCI adds no survival benefit over optimal medical therapy in stable angina"
+  },
+  {
+    "id": "claim-05",
+    "subject": "PCI",
+    "predicate": "REDUCES",
+    "object": "angina symptoms beyond placebo effect in stable angina",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "p_value": 0.005
+    },
+    "sample_size": 200,
+    "source_sentence": "PCI did not increase exercise time by more than the effect of a placebo procedure in patients with stable angina and severe single-vessel stenosis",
+    "source_paper_ids": [
+      "orbita-2018"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "2003-01-01",
+    "capability_deps": [
+      "cap-03",
+      "cap-09"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "cardiology",
+    "acceptance_period": "1990-2018",
+    "landmark_trial": "ORBITA",
+    "landmark_year": 2018,
+    "reversal_summary": "ORBITA sham-controlled trial showed PCI did not improve exercise time beyond placebo"
+  },
+  {
+    "id": "claim-06",
+    "subject": "FFR-guided PCI",
+    "predicate": "REDUCES",
+    "object": "MACE compared to angiography-guided PCI in multivessel disease",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "hazard_ratio": 0.68,
+      "p_value": 0.02
+    },
+    "sample_size": 1005,
+    "source_sentence": "Routine measurement of fractional flow reserve in patients with multivessel coronary artery disease who are undergoing PCI significantly reduces the rate of the composite end point of death, MI, and repeat revascularization",
+    "source_paper_ids": [
+      "fame-2009"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "2003-01-01",
+    "capability_deps": [
+      "cap-03",
+      "cap-09"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "cardiology",
+    "acceptance_period": "2009-present",
+    "landmark_trial": "FAME",
+    "landmark_year": 2009,
+    "reversal_summary": "FAME confirmed FFR guidance reduces composite MACE by 32%"
+  },
+  {
+    "id": "claim-07",
+    "subject": "perioperative beta-blockers",
+    "predicate": "PREVENTS",
+    "object": "myocardial infarction in non-cardiac surgery",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "hazard_ratio": 0.84,
+      "mortality_rate": 0.031,
+      "p_value": 0.04
+    },
+    "sample_size": 8351,
+    "source_sentence": "Extended-release metoprolol reduced MI (5.8% vs 6.9%) but increased mortality (3.1% vs 2.3%) and stroke (1% vs 0.5%) in perioperative non-cardiac surgery",
+    "source_paper_ids": [
+      "poise-2008"
+    ],
+    "epistemic_state": "qualified",
+    "testability_date": "2000-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "cardiology",
+    "acceptance_period": "1990-2008",
+    "landmark_trial": "POISE",
+    "landmark_year": 2008,
+    "reversal_summary": "POISE: reduced MI but increased total mortality and stroke; net harm"
+  },
+  {
+    "id": "claim-08",
+    "subject": "catheter ablation",
+    "predicate": "REDUCES",
+    "object": "mortality and stroke in atrial fibrillation vs antiarrhythmic drugs",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "hazard_ratio": 0.86,
+      "p_value": 0.12
+    },
+    "sample_size": 2204,
+    "source_sentence": "Catheter ablation did not significantly reduce the composite endpoint of death, stroke, serious bleeding, or cardiac arrest compared to drug therapy by intention-to-treat",
+    "source_paper_ids": [
+      "cabana-2019"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "2005-01-01",
+    "capability_deps": [
+      "cap-03",
+      "cap-09"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "cardiology",
+    "acceptance_period": "2010-2019",
+    "landmark_trial": "CABANA",
+    "landmark_year": 2019,
+    "reversal_summary": "CABANA showed no ITT benefit for hard outcomes; only AF recurrence and QoL improved"
+  },
+  {
+    "id": "claim-09",
+    "subject": "intensive insulin therapy (glucose 80-108 mg/dL)",
+    "predicate": "REDUCES",
+    "object": "ICU mortality",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "absolute_risk_reduction": -0.026,
+      "mortality_rate": 0.278,
+      "p_value": 0.02
+    },
+    "sample_size": 6104,
+    "source_sentence": "Intensive glucose control increased 90-day mortality by 2.6 percentage points compared with conventional control, and was associated with severe hypoglycemia (6.8% vs 0.5%)",
+    "source_paper_ids": [
+      "nice-sugar-2009",
+      "leuven-2001"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1999-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-05"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "critical_care",
+    "acceptance_period": "2001-2009",
+    "landmark_trial": "NICE-SUGAR",
+    "landmark_year": 2009,
+    "reversal_summary": "NICE-SUGAR showed intensive insulin INCREASED mortality; reversed Leuven single-center finding"
+  },
+  {
+    "id": "claim-10",
+    "subject": "early goal-directed therapy (EGDT)",
+    "predicate": "REDUCES",
+    "object": "sepsis mortality",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "mortality_rate": 0.212,
+      "p_value": 0.83
+    },
+    "sample_size": 4201,
+    "source_sentence": "Protocol-based early goal-directed therapy with lactate monitoring and CVP targets did not reduce sepsis mortality: 21% vs 18.2% (ProCESS), 18.6% vs 18.8% (ARISE), 21.4% vs 20.2% (ProMISe)",
+    "source_paper_ids": [
+      "process-2014",
+      "arise-2014",
+      "promise-2015",
+      "rivers-2001"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1992-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-04"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "critical_care",
+    "acceptance_period": "2001-2014",
+    "landmark_trial": "ProCESS/ARISE/ProMISe",
+    "landmark_year": 2014,
+    "reversal_summary": "Three multicenter RCTs independently showed no mortality benefit from protocolized EGDT"
+  },
+  {
+    "id": "claim-11",
+    "subject": "low tidal volume ventilation (6 mL/kg)",
+    "predicate": "REDUCES",
+    "object": "ARDS mortality",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "mortality_rate": 0.31,
+      "absolute_risk_reduction": 0.088,
+      "p_value": 0.001
+    },
+    "sample_size": 861,
+    "source_sentence": "Ventilation with lower tidal volumes (6 mL/kg) resulted in decreased mortality (31% vs 39.8%) and increased ventilator-free days in acute lung injury and ARDS",
+    "source_paper_ids": [
+      "ardsnet-2000"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "1994-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-04"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "critical_care",
+    "acceptance_period": "2000-present",
+    "landmark_trial": "ARDSNet ARMA",
+    "landmark_year": 2000,
+    "reversal_summary": "ARDSNet confirmed 8.8% absolute mortality reduction with lung-protective ventilation"
+  },
+  {
+    "id": "claim-12",
+    "subject": "restrictive transfusion (Hb >7 g/dL)",
+    "predicate": "IMPROVES",
+    "object": "outcomes compared to liberal transfusion (Hb >10 g/dL) in critical illness",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "mortality_rate": 0.187,
+      "p_value": 0.11
+    },
+    "sample_size": 838,
+    "source_sentence": "A restrictive strategy of red-cell transfusion (hemoglobin trigger 7 g/dL) is at least as effective as a liberal transfusion strategy (trigger 10 g/dL) in critically ill patients",
+    "source_paper_ids": [
+      "tricc-1999"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "1992-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-05"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "critical_care",
+    "acceptance_period": "1999-present",
+    "landmark_trial": "TRICC",
+    "landmark_year": 1999,
+    "reversal_summary": "TRICC confirmed restrictive transfusion is safe; better in younger/less-acutely-ill patients"
+  },
+  {
+    "id": "claim-13",
+    "subject": "low-dose hydrocortisone",
+    "predicate": "REDUCES",
+    "object": "septic shock mortality",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "mortality_rate": 0.343,
+      "p_value": 0.51
+    },
+    "sample_size": 499,
+    "source_sentence": "Hydrocortisone did not improve survival in septic shock patients (34.3% vs 31.5%, p=0.51) and increased secondary infections",
+    "source_paper_ids": [
+      "corticus-2008"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1992-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-04"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "critical_care",
+    "acceptance_period": "2002-2008",
+    "landmark_trial": "CORTICUS",
+    "landmark_year": 2008,
+    "reversal_summary": "CORTICUS showed no mortality benefit; increased secondary infections"
+  },
+  {
+    "id": "claim-14",
+    "subject": "hydroxyethyl starch (HES)",
+    "predicate": "IMPROVES",
+    "object": "ICU outcomes compared to crystalloid saline",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "p_value": 0.26
+    },
+    "sample_size": 6727,
+    "source_sentence": "HES (6% 130/0.4) showed no mortality benefit compared to saline and increased need for renal replacement therapy (7.0% vs 5.8%, p=0.04)",
+    "source_paper_ids": [
+      "chest-2012"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1992-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-05"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "critical_care",
+    "acceptance_period": "1990-2012",
+    "landmark_trial": "CHEST",
+    "landmark_year": 2012,
+    "reversal_summary": "CHEST showed HES increases renal replacement therapy need with no mortality benefit"
+  },
+  {
+    "id": "claim-15",
+    "subject": "PAC-guided hemodynamic therapy",
+    "predicate": "IMPROVES",
+    "object": "heart failure outcomes",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "p_value": 0.35
+    },
+    "sample_size": 433,
+    "source_sentence": "PAC-guided therapy did not improve days alive out of hospital (133 vs 135) and increased adverse events (20% vs 8%) in acute decompensated heart failure",
+    "source_paper_ids": [
+      "escape-2005"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1990-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "critical_care",
+    "acceptance_period": "1990-2005",
+    "landmark_trial": "ESCAPE",
+    "landmark_year": 2005,
+    "reversal_summary": "ESCAPE showed PAC-guided therapy adds no benefit; increases adverse events"
+  },
+  {
+    "id": "claim-16",
+    "subject": "radical mastectomy",
+    "predicate": "IMPROVES",
+    "object": "breast cancer survival compared to breast-conserving surgery",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "hazard_ratio": 0.97,
+      "p_value": 0.74
+    },
+    "sample_size": 1891,
+    "source_sentence": "Twenty-year follow-up: lumpectomy plus irradiation had identical overall survival to total mastectomy (HR 0.97, p=0.74) in early breast cancer",
+    "source_paper_ids": [
+      "nsabp-b06-2002"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1970-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "oncology",
+    "acceptance_period": "1880-2002",
+    "landmark_trial": "NSABP B-06",
+    "landmark_year": 2002,
+    "reversal_summary": "NSABP B-06 20-year follow-up: mastectomy provides no survival advantage over lumpectomy+RT"
+  },
+  {
+    "id": "claim-17",
+    "subject": "PSA screening",
+    "predicate": "REDUCES",
+    "object": "prostate cancer mortality",
+    "hedging": "likely",
+    "context": "rct",
+    "metrics": {
+      "p_value": 0.22
+    },
+    "sample_size": 76693,
+    "source_sentence": "After 13 years of follow-up, PSA screening had no statistically significant effect on prostate cancer mortality in the PLCO trial",
+    "source_paper_ids": [
+      "plco-2009"
+    ],
+    "epistemic_state": "qualified",
+    "testability_date": "1990-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-07"
+    ],
+    "evidence_grade": 0.65,
+    "domain": "oncology",
+    "acceptance_period": "1990-2012",
+    "landmark_trial": "PLCO",
+    "landmark_year": 2009,
+    "reversal_summary": "PLCO showed no mortality benefit; USPSTF 2012 recommended against screening; later qualified by age"
+  },
+  {
+    "id": "claim-18",
+    "subject": "complete axillary lymph node dissection",
+    "predicate": "PREVENTS",
+    "object": "recurrence in sentinel node-positive breast cancer",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "p_value": 0.86
+    },
+    "sample_size": 891,
+    "source_sentence": "No difference in overall survival with sentinel lymph node dissection alone versus complete axillary dissection in sentinel node-positive breast cancer (p=0.86)",
+    "source_paper_ids": [
+      "z0011-2011"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1995-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "oncology",
+    "acceptance_period": "1900-2010",
+    "landmark_trial": "ACOSOG Z0011",
+    "landmark_year": 2011,
+    "reversal_summary": "Z0011 showed axillary dissection avoidable without survival cost in SLN-positive patients"
+  },
+  {
+    "id": "claim-19",
+    "subject": "adjuvant radiation after lumpectomy",
+    "predicate": "REDUCES",
+    "object": "ipsilateral breast cancer recurrence",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "absolute_risk_reduction": 0.249,
+      "p_value": 0.001
+    },
+    "sample_size": 1891,
+    "source_sentence": "Radiation after lumpectomy significantly reduced ipsilateral breast recurrence (14.3% vs 39.2%, p<0.001) at 20-year follow-up",
+    "source_paper_ids": [
+      "nsabp-b06-2002"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "1970-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "oncology",
+    "acceptance_period": "1989-present",
+    "landmark_trial": "NSABP B-06",
+    "landmark_year": 2002,
+    "reversal_summary": "NSABP B-06 confirmed radiation is essential after lumpectomy to prevent recurrence"
+  },
+  {
+    "id": "claim-20",
+    "subject": "laparoscopic surgery",
+    "predicate": "INCREASES_RISK",
+    "object": "wound complications compared to open surgery",
+    "hedging": "potentially",
+    "context": "rct",
+    "metrics": {
+      "odds_ratio": 0.62
+    },
+    "sample_size": 3000,
+    "source_sentence": "Meta-analyses showed laparoscopic surgery reduced postoperative complications (OR 0.62) with equivalent oncologic outcomes and shorter hospital stay",
+    "source_paper_ids": [],
+    "epistemic_state": "refuted",
+    "testability_date": "1990-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.65,
+    "domain": "surgery",
+    "acceptance_period": "1980-1995",
+    "landmark_trial": "Multiple meta-analyses",
+    "landmark_year": 2015,
+    "reversal_summary": "Meta-analyses showed laparoscopic approach actually reduces complications vs open"
+  },
+  {
+    "id": "claim-21",
+    "subject": "arthroscopic meniscectomy",
+    "predicate": "PREVENTS",
+    "object": "osteoarthritis progression in degenerative meniscal tears",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {},
+    "sample_size": 1500,
+    "source_sentence": "Arthroscopic meniscectomy for degenerative tears provides no benefit over conservative treatment; sham surgery equally effective at 3-6 months",
+    "source_paper_ids": [],
+    "epistemic_state": "refuted",
+    "testability_date": "1995-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.95,
+    "domain": "surgery",
+    "acceptance_period": "1990-2013",
+    "landmark_trial": "Cochrane systematic review",
+    "landmark_year": 2022,
+    "reversal_summary": "Multiple sham-controlled RCTs showed arthroscopic meniscectomy no better than placebo for degenerative tears"
+  },
+  {
+    "id": "claim-22",
+    "subject": "1-hour antibiotic administration",
+    "predicate": "REDUCES",
+    "object": "sepsis mortality",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "hazard_ratio": 1.018
+    },
+    "sample_size": 49331,
+    "source_sentence": "Each hour delay in antibiotic administration increases mortality by 1.8% in septic shock, but the benefit is less clear in sepsis without shock",
+    "source_paper_ids": [
+      "seymour-abx-2017"
+    ],
+    "epistemic_state": "qualified",
+    "testability_date": "1992-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-04"
+    ],
+    "evidence_grade": 0.65,
+    "domain": "infectious_disease",
+    "acceptance_period": "2001-present",
+    "landmark_trial": "Seymour et al. JAMA 2017",
+    "landmark_year": 2017,
+    "reversal_summary": "Benefit confirmed in septic shock but 3-hour window may suffice in sepsis without shock"
+  },
+  {
+    "id": "claim-23",
+    "subject": "prolonged surgical antibiotic prophylaxis (>24h)",
+    "predicate": "REDUCES",
+    "object": "surgical site infections",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {},
+    "sample_size": 5000,
+    "source_sentence": "Prophylaxis beyond 24 hours provides no additional SSI benefit; increases antibiotic resistance and C. difficile risk",
+    "source_paper_ids": [],
+    "epistemic_state": "refuted",
+    "testability_date": "1990-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.95,
+    "domain": "infectious_disease",
+    "acceptance_period": "1990-2010",
+    "landmark_trial": "WHO/ASHP guidelines + meta-analyses",
+    "landmark_year": 2016,
+    "reversal_summary": "Meta-analyses showed no benefit of prolonged prophylaxis; single preoperative dose preferred"
+  },
+  {
+    "id": "claim-24",
+    "subject": "bed rest",
+    "predicate": "PREVENTS",
+    "object": "preterm birth in threatened preterm labor",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {},
+    "sample_size": 1500,
+    "source_sentence": "Bed rest did not reduce preterm birth rate (7.9% vs 8.5%) and increases thrombosis and deconditioning without benefit",
+    "source_paper_ids": [],
+    "epistemic_state": "refuted",
+    "testability_date": "1980-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.95,
+    "domain": "obstetrics",
+    "acceptance_period": "1950-2010",
+    "landmark_trial": "Cochrane systematic review",
+    "landmark_year": 2015,
+    "reversal_summary": "Cochrane review of 10 RCTs showed no benefit; bed rest increases thrombosis risk"
+  },
+  {
+    "id": "claim-25",
+    "subject": "continuous electronic fetal monitoring",
+    "predicate": "PREVENTS",
+    "object": "cerebral palsy and perinatal death",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {},
+    "sample_size": 30000,
+    "source_sentence": "Continuous EFM showed no difference in perinatal death or cerebral palsy but increased cesarean delivery rate (16% vs 2%) for low-risk women",
+    "source_paper_ids": [],
+    "epistemic_state": "refuted",
+    "testability_date": "1975-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.95,
+    "domain": "obstetrics",
+    "acceptance_period": "1970-2000",
+    "landmark_trial": "Cochrane systematic review",
+    "landmark_year": 2017,
+    "reversal_summary": "Multiple RCTs showed no benefit for perinatal death/cerebral palsy; increases C-section rate"
+  },
+  {
+    "id": "claim-26",
+    "subject": "magnesium sulfate prophylaxis",
+    "predicate": "PREVENTS",
+    "object": "eclamptic seizures in preeclampsia",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "relative_risk": 0.42,
+      "nnt": 91,
+      "p_value": 0.0001
+    },
+    "sample_size": 10141,
+    "source_sentence": "Magnesium sulfate reduced eclamptic seizure risk by 58% (RR 0.42, p<0.0001) with NNT of 91 overall and 63 in severe preeclampsia",
+    "source_paper_ids": [
+      "magpie-2002"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "1990-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "obstetrics",
+    "acceptance_period": "2002-present",
+    "landmark_trial": "Magpie",
+    "landmark_year": 2002,
+    "reversal_summary": "Magpie confirmed 58% seizure risk reduction; established as standard of care"
+  },
+  {
+    "id": "claim-27",
+    "subject": "combined estrogen/progestin HRT",
+    "predicate": "REDUCES",
+    "object": "cardiovascular events in postmenopausal women",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "hazard_ratio": 1.24,
+      "p_value": 0.003
+    },
+    "sample_size": 16608,
+    "source_sentence": "Combined estrogen plus progestin INCREASED cardiovascular events (HR 1.24, p=0.003) and breast cancer; reversed for primary prevention, qualified by age (benefit in women 50-59)",
+    "source_paper_ids": [
+      "whi-2002"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1993-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "obstetrics",
+    "acceptance_period": "1980-2002",
+    "landmark_trial": "WHI",
+    "landmark_year": 2002,
+    "reversal_summary": "WHI showed HRT increases CV events overall; some benefit in younger women (50-59)"
+  },
+  {
+    "id": "claim-28",
+    "subject": "early decompressive craniectomy",
+    "predicate": "REDUCES",
+    "object": "TBI mortality in moderate intracranial hypertension",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "hazard_ratio": 1.35,
+      "p_value": 0.001
+    },
+    "sample_size": 155,
+    "source_sentence": "Early bifrontal craniectomy reduced ICP but worsened functional outcomes (HR 1.35 for death/vegetative state) in moderate TBI with elevated ICP",
+    "source_paper_ids": [
+      "decra-2011"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1995-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-08"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "neurology",
+    "acceptance_period": "2000-2011",
+    "landmark_trial": "DECRA",
+    "landmark_year": 2011,
+    "reversal_summary": "DECRA showed early craniectomy reduced ICP but worsened functional outcomes"
+  },
+  {
+    "id": "claim-29",
+    "subject": "last-tier decompressive craniectomy",
+    "predicate": "REDUCES",
+    "object": "mortality in refractory severe intracranial hypertension",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "mortality_rate": 0.18,
+      "absolute_risk_reduction": 0.14,
+      "p_value": 0.001
+    },
+    "sample_size": 408,
+    "source_sentence": "Late-tier craniectomy reduced mortality (18% vs 32%, p<0.001) but resulted in higher disability rates in refractory intracranial hypertension after maximal medical therapy",
+    "source_paper_ids": [
+      "rescueicp-2016"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "1995-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-08"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "neurology",
+    "acceptance_period": "2016-present",
+    "landmark_trial": "RESCUEicp",
+    "landmark_year": 2016,
+    "reversal_summary": "RESCUEicp confirmed mortality reduction for last-resort craniectomy in refractory ICP"
+  },
+  {
+    "id": "claim-30",
+    "subject": "therapeutic hypothermia (32-34C)",
+    "predicate": "IMPROVES",
+    "object": "neurologic recovery after witnessed VF cardiac arrest",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "nnt": 6,
+      "p_value": 0.046
+    },
+    "sample_size": 275,
+    "source_sentence": "Therapeutic hypothermia improved favorable neurologic outcome (55% vs 39%, p=0.046) and reduced mortality (41% vs 55%) in comatose survivors of VF cardiac arrest",
+    "source_paper_ids": [
+      "haca-2002"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "1995-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "neurology",
+    "acceptance_period": "2002-present",
+    "landmark_trial": "HACA",
+    "landmark_year": 2002,
+    "reversal_summary": "HACA confirmed hypothermia improves neurologic outcomes; NNT of 6"
+  },
+  {
+    "id": "claim-31",
+    "subject": "intensive glucose control (HbA1c <6%)",
+    "predicate": "REDUCES",
+    "object": "macrovascular complications in type 2 diabetes",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "hazard_ratio": 1.22,
+      "p_value": 0.03
+    },
+    "sample_size": 10251,
+    "source_sentence": "Intensive glycemic control targeting HbA1c <6% INCREASED all-cause mortality (HR 1.22, p=0.03) and cardiovascular events in type 2 diabetes; trial stopped early for excess deaths",
+    "source_paper_ids": [
+      "accord-2008"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1993-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-07"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "endocrinology",
+    "acceptance_period": "2000-2008",
+    "landmark_trial": "ACCORD",
+    "landmark_year": 2008,
+    "reversal_summary": "ACCORD showed intensive glucose control INCREASES mortality in T2DM; trial halted"
+  },
+  {
+    "id": "claim-32",
+    "subject": "intensive insulin therapy",
+    "predicate": "REDUCES",
+    "object": "microvascular complications in type 1 diabetes",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "absolute_risk_reduction": 0.63,
+      "p_value": 0.001
+    },
+    "sample_size": 1441,
+    "source_sentence": "Intensive insulin therapy achieving near-normal glycemia reduced retinopathy by 63%, macroalbuminuria by 54%, and neuropathy by 60%; benefit sustained at 30 years",
+    "source_paper_ids": [
+      "dcct-1993"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "1980-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-07"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "endocrinology",
+    "acceptance_period": "1993-present",
+    "landmark_trial": "DCCT",
+    "landmark_year": 1993,
+    "reversal_summary": "DCCT confirmed intensive control dramatically reduces microvascular complications in T1DM"
+  },
+  {
+    "id": "claim-33",
+    "subject": "calcium and vitamin D supplementation",
+    "predicate": "PREVENTS",
+    "object": "hip fractures in postmenopausal women",
+    "hedging": "likely",
+    "context": "rct",
+    "metrics": {
+      "p_value": 0.09
+    },
+    "sample_size": 36282,
+    "source_sentence": "Combined calcium (1000 mg) and vitamin D (800 IU) showed small BMD improvement but no hip fracture reduction in ITT analysis; benefit only in adherent subgroup",
+    "source_paper_ids": [
+      "whi-cavitd-2006"
+    ],
+    "epistemic_state": "qualified",
+    "testability_date": "1990-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.65,
+    "domain": "endocrinology",
+    "acceptance_period": "1990-2006",
+    "landmark_trial": "WHI Calcium/Vitamin D",
+    "landmark_year": 2006,
+    "reversal_summary": "WHI showed no ITT benefit; only adherent subgroup had fracture reduction"
+  },
+  {
+    "id": "claim-34",
+    "subject": "vitamin E supplementation",
+    "predicate": "REDUCES",
+    "object": "cardiovascular events in high-risk patients",
+    "hedging": "likely",
+    "context": "rct",
+    "metrics": {
+      "relative_risk": 0.98,
+      "p_value": 0.16
+    },
+    "sample_size": 9541,
+    "source_sentence": "Vitamin E supplementation showed no benefit in combined cardiovascular endpoint (RR 0.98, p=0.16) with potential increased heart failure and hemorrhagic stroke risk",
+    "source_paper_ids": [
+      "hope-vite-2000"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1990-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "endocrinology",
+    "acceptance_period": "1990-2000",
+    "landmark_trial": "HOPE",
+    "landmark_year": 2000,
+    "reversal_summary": "HOPE showed no cardiovascular benefit from vitamin E; potential harm signals"
+  },
+  {
+    "id": "claim-35",
+    "subject": "early prone positioning (16h/day)",
+    "predicate": "REDUCES",
+    "object": "28-day mortality in severe ARDS",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "mortality_rate": 0.16,
+      "absolute_risk_reduction": 0.168,
+      "nnt": 6,
+      "p_value": 0.001
+    },
+    "sample_size": 466,
+    "source_sentence": "Early prone positioning for at least 16 hours reduced 28-day mortality to 16% vs 32.8% (p<0.001) in severe ARDS, a 51% relative reduction",
+    "source_paper_ids": [
+      "proseva-2013"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "1994-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-04"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "pulmonology",
+    "acceptance_period": "2013-present",
+    "landmark_trial": "PROSEVA",
+    "landmark_year": 2013,
+    "reversal_summary": "PROSEVA confirmed 51% relative mortality reduction with prone positioning in severe ARDS"
+  },
+  {
+    "id": "claim-36",
+    "subject": "early dialysis initiation (eGFR 10-14)",
+    "predicate": "IMPROVES",
+    "object": "survival in CKD compared to late initiation (eGFR 5-7)",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "p_value": 0.7
+    },
+    "sample_size": 921,
+    "source_sentence": "No difference in mortality, cardiovascular events, or infections between early (eGFR 10-14) and late (eGFR 5-7) dialysis initiation",
+    "source_paper_ids": [
+      "ideal-2010"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1990-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-07"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "nephrology",
+    "acceptance_period": "1990-2010",
+    "landmark_trial": "IDEAL",
+    "landmark_year": 2010,
+    "reversal_summary": "IDEAL showed no benefit of early dialysis initiation over late"
+  },
+  {
+    "id": "claim-37",
+    "subject": "intensive BP control (SBP <120)",
+    "predicate": "REDUCES",
+    "object": "CKD progression",
+    "hedging": "likely",
+    "context": "rct",
+    "metrics": {},
+    "sample_size": null,
+    "source_sentence": "SPRINT showed benefit in non-diabetic CKD; ACCORD-BP showed less benefit in diabetic CKD with increased eGFR decline",
+    "source_paper_ids": [
+      "sprint-2015"
+    ],
+    "epistemic_state": "qualified",
+    "testability_date": "1997-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-06"
+    ],
+    "evidence_grade": 0.65,
+    "domain": "nephrology",
+    "acceptance_period": "2000-present",
+    "landmark_trial": "SPRINT CKD subgroup",
+    "landmark_year": 2016,
+    "reversal_summary": "Benefit confirmed in non-diabetic CKD but nuanced by diabetes status and baseline eGFR"
+  },
+  {
+    "id": "claim-38",
+    "subject": "statin therapy",
+    "predicate": "REDUCES",
+    "object": "primary prevention cardiovascular events",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "absolute_risk_reduction": 0.25,
+      "p_value": 0.001
+    },
+    "sample_size": 6595,
+    "source_sentence": "Pravastatin reduced coronary events and all-cause mortality in primary prevention; 20-year legacy benefit confirmed; CV events reduced 20-30%",
+    "source_paper_ids": [
+      "woscops-1995"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "1987-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-10"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "preventive",
+    "acceptance_period": "1995-present",
+    "landmark_trial": "WOSCOPS",
+    "landmark_year": 1995,
+    "reversal_summary": "WOSCOPS confirmed statin primary prevention benefit with 20-year legacy effect"
+  },
+  {
+    "id": "claim-39",
+    "subject": "low-dose aspirin (75-100 mg daily)",
+    "predicate": "REDUCES",
+    "object": "primary prevention cardiovascular events in all adults",
+    "hedging": "likely",
+    "context": "rct",
+    "metrics": {},
+    "sample_size": 161680,
+    "source_sentence": "No reduction in all-cause or cardiovascular mortality; aspirin reduces MI/stroke but increases major bleeding; USPSTF recommends AGAINST routine use in adults >60",
+    "source_paper_ids": [
+      "aspree-2018"
+    ],
+    "epistemic_state": "refuted",
+    "testability_date": "1990-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.95,
+    "domain": "preventive",
+    "acceptance_period": "2000-2018",
+    "landmark_trial": "ASPREE/USPSTF 2022",
+    "landmark_year": 2018,
+    "reversal_summary": "ASPREE and meta-analyses showed no net benefit in primary prevention; bleeding risk outweighs"
+  },
+  {
+    "id": "claim-40",
+    "subject": "IV albumin",
+    "predicate": "PREVENTS",
+    "object": "renal failure in spontaneous bacterial peritonitis",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "nnt": 4
+    },
+    "sample_size": 126,
+    "source_sentence": "Albumin reduces renal impairment progression and mortality in high-risk SBP patients with elevated bilirubin and creatinine; NNT of 3-4 for mortality benefit",
+    "source_paper_ids": [
+      "sort-albumin-1999"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "1990-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.85,
+    "domain": "preventive",
+    "acceptance_period": "1999-present",
+    "landmark_trial": "Sort et al.",
+    "landmark_year": 1999,
+    "reversal_summary": "Sort et al. confirmed albumin prevents renal failure in SBP; NNT 3-4"
+  },
+  {
+    "id": "claim-41",
+    "subject": "albumin-based fluid resuscitation",
+    "predicate": "IMPROVES",
+    "object": "septic shock outcomes compared to crystalloid",
+    "hedging": "likely",
+    "context": "rct",
+    "metrics": {
+      "p_value": 0.69
+    },
+    "sample_size": 8815,
+    "source_sentence": "SAFE trial showed no overall mortality benefit (p=0.69); ALBIOS showed no benefit in sepsis overall but post-hoc improved hemodynamics in septic shock subgroup",
+    "source_paper_ids": [
+      "safe-2004",
+      "albios-2014"
+    ],
+    "epistemic_state": "qualified",
+    "testability_date": "1992-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-05"
+    ],
+    "evidence_grade": 0.65,
+    "domain": "critical_care",
+    "acceptance_period": "2004-2014",
+    "landmark_trial": "SAFE/ALBIOS",
+    "landmark_year": 2004,
+    "reversal_summary": "SAFE showed no benefit; ALBIOS showed subgroup benefit in septic shock only"
+  }
+]

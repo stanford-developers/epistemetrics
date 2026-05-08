@@ -23,6 +23,14 @@ export const STATE_LABELS: Record<string, string> = {
 };
 
 export const PREDICATE_LABELS: Record<string, string> = {
+  TREATS: "Treats",
+  REDUCES: "Reduces",
+  PREVENTS: "Prevents",
+  CAUSES: "Causes",
+  INCREASES_RISK: "Increases Risk",
+  IMPROVES: "Improves",
+  WORSENS: "Worsens",
+  ENABLES: "Enables",
   DIAGNOSES: "Diagnoses",
   PREDICTS: "Predicts",
   DETECTS: "Detects",
@@ -30,29 +38,33 @@ export const PREDICATE_LABELS: Record<string, string> = {
   CLASSIFIES: "Classifies",
   MATCHES_PERFORMANCE_OF: "Matches",
   OUTPERFORMS: "Outperforms",
-  TREATS: "Treats",
-  REDUCES: "Reduces",
-  ENABLES: "Enables",
 };
 
 export const SECTOR_COLORS: Record<string, string> = {
-  radiology: "#3b82f6",
-  pathology: "#8b5cf6",
-  ophthalmology: "#06b6d4",
-  dermatology: "#f59e0b",
-  cardiology: "#ef4444",
-  oncology: "#ec4899",
-  neurology: "#6366f1",
-  genomics: "#10b981",
-  general: "#6b7280",
+  cardiology: "#ef4444",     // red
+  critical_care: "#f97316",  // orange
+  oncology: "#ec4899",       // pink
+  surgery: "#8b5cf6",        // violet
+  infectious_disease: "#06b6d4", // cyan
+  obstetrics: "#d946ef",     // fuchsia
+  neurology: "#6366f1",      // indigo
+  endocrinology: "#f59e0b",  // amber
+  pulmonology: "#3b82f6",    // blue
+  nephrology: "#14b8a6",     // teal
+  preventive: "#10b981",     // emerald
+  general: "#6b7280",        // gray
 };
 
 export const CAP_TYPE_ICONS: Record<string, string> = {
-  model: "Brain",
   method: "Wrench",
-  dataset: "Database",
+  guideline: "BookOpen",
+  diagnostic: "Stethoscope",
   regulatory: "Shield",
+  infrastructure: "Database",
+  trial: "FlaskConical",
+  model: "Brain",
+  dataset: "Database",
 };
 
-export const MIN_YEAR = 2012;
+export const MIN_YEAR = 1962;
 export const MAX_YEAR = 2026;

@@ -25,6 +25,12 @@ class TEGraph:
             s.run("CREATE INDEX paper_year IF NOT EXISTS FOR (p:Paper) ON (p.year)")
             s.run("CREATE INDEX paper_pmid IF NOT EXISTS FOR (p:Paper) ON (p.pmid)")
             s.run("CREATE INDEX capability_date IF NOT EXISTS FOR (cap:Capability) ON (cap.available_date)")
+            s.run("CREATE INDEX claim_domain IF NOT EXISTS FOR (c:Claim) ON (c.domain)")
+
+    def clear_all(self):
+        """Delete all nodes and relationships. Use before full reingest."""
+        with self.driver.session() as s:
+            s.run("MATCH (n) DETACH DELETE n")
 
     def upsert_paper(self, paper: Paper):
         with self.driver.session() as s:
@@ -62,6 +68,11 @@ class TEGraph:
                     c.metrics = $metrics,
                     c.sample_size = $sample_size,
                     c.source_sentence = $source_sentence,
+                    c.domain = $domain,
+                    c.acceptance_period = $acceptance_period,
+                    c.landmark_trial = $landmark_trial,
+                    c.landmark_year = $landmark_year,
+                    c.reversal_summary = $reversal_summary,
                     c.created_at = $created_at
             """, **d)
             # Link source papers

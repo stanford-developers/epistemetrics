@@ -218,25 +218,10 @@ class SphereResponse(BaseModel):
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
-SECTOR_KEYWORDS: dict[str, list[str]] = {
-    "radiology": ["radiology", "radiograph", "x-ray", "xray", "ct ", "ct-", "mri", "mammograph", "chest"],
-    "pathology": ["pathology", "histopathol", "biopsy", "cytolog", "whole slide", "wsi"],
-    "ophthalmology": ["ophthalmol", "retina", "fundus", "oct ", "diabetic retinopathy", "glaucoma", "eye"],
-    "dermatology": ["dermatol", "skin", "melanoma", "lesion", "dermoscop"],
-    "cardiology": ["cardiol", "cardiac", "echocardiogr", "ecg", "ekg", "electrocardiogr", "heart"],
-    "oncology": ["oncolog", "cancer", "tumor", "tumour", "malignant", "neoplasm", "lymphoma", "leukemia"],
-    "neurology": ["neurolog", "brain", "alzheimer", "neurodegen", "eeg", "stroke"],
-    "genomics": ["genom", "genetic", "gene ", "dna", "rna", "sequencing", "variant"],
-}
-
-
-def _classify_sector(subject: str, obj: str) -> str:
-    """Classify a claim into a subdomain sector based on keyword matching."""
-    text = f"{subject} {obj}".lower()
-    for sector, keywords in SECTOR_KEYWORDS.items():
-        for kw in keywords:
-            if kw in text:
-                return sector
+def _classify_sector(subject: str, obj: str, domain: str | None = None) -> str:
+    """Return the domain if set, otherwise fall back to 'general'."""
+    if domain:
+        return domain
     return "general"
 
 
@@ -622,7 +607,8 @@ async def sphere_data():
                    c.object AS object, c.epistemic_state AS epistemic_state,
                    c.brandolini_score AS brandolini_score,
                    c.testability_date AS testability_date,
-                   c.state_history AS state_history
+                   c.state_history AS state_history,
+                   c.domain AS domain
         """)
 
         claims: list[SphereClaimEntry] = []
@@ -631,7 +617,7 @@ async def sphere_data():
         all_sectors: set[str] = set()
 
         for r in result:
-            sector = _classify_sector(r["subject"], r["object"])
+            sector = _classify_sector(r["subject"], r["object"], r.get("domain"))
             all_sectors.add(sector)
 
             claims.append(SphereClaimEntry(
