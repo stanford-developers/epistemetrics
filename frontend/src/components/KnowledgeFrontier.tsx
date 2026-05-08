@@ -12,6 +12,8 @@ import type { SphereResponse, SphereClaimEntry, SectorYearAggregate } from "@/li
 interface Props {
   onSelectSector?: (sector: string, year: number) => void;
   selectedSector?: string | null;
+  onYearChange?: (year: number) => void;
+  showLegend?: boolean;
 }
 
 interface TooltipState {
@@ -69,7 +71,7 @@ function lerpColor(a: string, b: string, t: number): string {
 // Component
 // ---------------------------------------------------------------------------
 
-export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Props) {
+export default function KnowledgeFrontier({ onSelectSector, selectedSector, onYearChange, showLegend = true }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pulseCanvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -104,6 +106,11 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
     }
     return () => { if (playRef.current) clearInterval(playRef.current); };
   }, [playing]);
+
+  // Notify parent of year changes.
+  useEffect(() => {
+    onYearChange?.(year);
+  }, [year, onYearChange]);
 
   const handlePlay = useCallback(() => {
     if (!playing && year >= MAX_YEAR) setYear(MIN_YEAR);
@@ -606,7 +613,8 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
           </div>
         )}
 
-        {/* Legend */}
+        {/* Legend (inline overlay, hidden when external legend is used) */}
+        {showLegend && (
         <div className="absolute top-4 right-4 z-20 flex flex-col gap-1 rounded-lg bg-gray-900/80 border border-gray-800 px-3.5 py-2.5 backdrop-blur-sm min-w-[200px] max-w-[240px]">
           <span className="text-[10px] uppercase tracking-wider text-gray-500 mb-1">
             Epistemic States
@@ -685,6 +693,7 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
             );
           })()}
         </div>
+        )}
       </div>
 
       {/* Time Controls */}
