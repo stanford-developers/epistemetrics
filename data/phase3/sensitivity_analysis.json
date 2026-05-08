@@ -1,0 +1,41 @@
+{
+  "baseline_tau": 3.0,
+  "tau_variants_tested": [
+    1.5,
+    2.0,
+    3.0,
+    5.0,
+    10.0
+  ],
+  "baseline_top10": [
+    "claim-lc03",
+    "claim-lc06",
+    "claim-10",
+    "claim-09",
+    "claim-16",
+    "claim-17",
+    "claim-01",
+    "claim-02",
+    "claim-lc05",
+    "claim-lc01"
+  ],
+  "pairwise_overlaps": {
+    "tau=1.5": {
+      "top10_overlap": 9,
+      "overlap_pct": 90.0
+    },
+    "tau=2.0": {
+      "top10_overlap": 10,
+      "overlap_pct": 100.0
+    },
+    "tau=5.0": {
+      "top10_overlap": 10,
+      "overlap_pct": 100.0
+    },
+    "tau=10.0": {
+      "top10_overlap": 9,
+      "overlap_pct": 90.0
+    }
+  },
+  "stable": true
+}

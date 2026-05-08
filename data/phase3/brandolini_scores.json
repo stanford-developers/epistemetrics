@@ -1,0 +1,614 @@
+[
+  {
+    "claim_id": "claim-lc03",
+    "old_score": 0.0,
+    "new_score": 0.2229,
+    "delta": 0.2229,
+    "citation_count": 4103,
+    "evidence_strength": 0.35,
+    "testability_date": "2023-03-14"
+  },
+  {
+    "claim_id": "claim-lc06",
+    "old_score": 0.0,
+    "new_score": 0.2014,
+    "delta": 0.2014,
+    "citation_count": 2010,
+    "evidence_strength": 0.35,
+    "testability_date": "2023-03-01"
+  },
+  {
+    "claim_id": "claim-10",
+    "old_score": 0.1107,
+    "new_score": 0.1107,
+    "delta": 0.0,
+    "citation_count": 471,
+    "evidence_strength": 0.35,
+    "testability_date": "2022-01-01"
+  },
+  {
+    "claim_id": "claim-09",
+    "old_score": 0.0596,
+    "new_score": 0.0596,
+    "delta": 0.0,
+    "citation_count": 471,
+    "evidence_strength": 0.65,
+    "testability_date": "2022-01-01"
+  },
+  {
+    "claim_id": "claim-16",
+    "old_score": 0.0357,
+    "new_score": 0.0357,
+    "delta": 0.0,
+    "citation_count": 220,
+    "evidence_strength": 0.35,
+    "testability_date": "2019-01-01"
+  },
+  {
+    "claim_id": "claim-17",
+    "old_score": 0.0357,
+    "new_score": 0.0357,
+    "delta": 0.0,
+    "citation_count": 220,
+    "evidence_strength": 0.35,
+    "testability_date": "2019-01-01"
+  },
+  {
+    "claim_id": "claim-01",
+    "old_score": 0.0335,
+    "new_score": 0.0335,
+    "delta": 0.0,
+    "citation_count": 4890,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-06-12"
+  },
+  {
+    "claim_id": "claim-02",
+    "old_score": 0.0335,
+    "new_score": 0.0335,
+    "delta": 0.0,
+    "citation_count": 4890,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-06-12"
+  },
+  {
+    "claim_id": "claim-lc05",
+    "old_score": 0.0,
+    "new_score": 0.0335,
+    "delta": 0.0335,
+    "citation_count": 4890,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-06-12"
+  },
+  {
+    "claim_id": "claim-lc01",
+    "old_score": 0.0,
+    "new_score": 0.0317,
+    "delta": 0.0317,
+    "citation_count": 471,
+    "evidence_strength": 0.35,
+    "testability_date": "2018-04-01"
+  },
+  {
+    "claim_id": "claim-38",
+    "old_score": 0.0229,
+    "new_score": 0.0229,
+    "delta": 0.0,
+    "citation_count": 42,
+    "evidence_strength": 0.35,
+    "testability_date": "2018-10-01"
+  },
+  {
+    "claim_id": "claim-18",
+    "old_score": 0.0201,
+    "new_score": 0.0201,
+    "delta": 0.0,
+    "citation_count": 163,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-06-12"
+  },
+  {
+    "claim_id": "claim-14",
+    "old_score": 0.019,
+    "new_score": 0.019,
+    "delta": 0.0,
+    "citation_count": 265,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-01-01"
+  },
+  {
+    "claim_id": "claim-15",
+    "old_score": 0.019,
+    "new_score": 0.019,
+    "delta": 0.0,
+    "citation_count": 265,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-01-01"
+  },
+  {
+    "claim_id": "claim-28",
+    "old_score": 0.0164,
+    "new_score": 0.0164,
+    "delta": 0.0,
+    "citation_count": 64,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-06-12"
+  },
+  {
+    "claim_id": "claim-29",
+    "old_score": 0.0164,
+    "new_score": 0.0164,
+    "delta": 0.0,
+    "citation_count": 64,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-06-12"
+  },
+  {
+    "claim_id": "claim-62",
+    "old_score": 0.0163,
+    "new_score": 0.0163,
+    "delta": 0.0,
+    "citation_count": 23,
+    "evidence_strength": 0.35,
+    "testability_date": "2018-04-01"
+  },
+  {
+    "claim_id": "claim-44",
+    "old_score": 0.0142,
+    "new_score": 0.0142,
+    "delta": 0.0,
+    "citation_count": 36,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-06-12"
+  },
+  {
+    "claim_id": "claim-05",
+    "old_score": 0.0138,
+    "new_score": 0.0138,
+    "delta": 0.0,
+    "citation_count": 1231,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-06",
+    "old_score": 0.0138,
+    "new_score": 0.0138,
+    "delta": 0.0,
+    "citation_count": 1231,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-55",
+    "old_score": 0.0134,
+    "new_score": 0.0134,
+    "delta": 0.0,
+    "citation_count": 29,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-06-12"
+  },
+  {
+    "claim_id": "claim-56",
+    "old_score": 0.0134,
+    "new_score": 0.0134,
+    "delta": 0.0,
+    "citation_count": 29,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-06-12"
+  },
+  {
+    "claim_id": "claim-54",
+    "old_score": 0.0131,
+    "new_score": 0.0131,
+    "delta": 0.0,
+    "citation_count": 27,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-06-12"
+  },
+  {
+    "claim_id": "claim-07",
+    "old_score": 0.013,
+    "new_score": 0.013,
+    "delta": 0.0,
+    "citation_count": 787,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-08",
+    "old_score": 0.013,
+    "new_score": 0.013,
+    "delta": 0.0,
+    "citation_count": 787,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-48",
+    "old_score": 0.0111,
+    "new_score": 0.0111,
+    "delta": 0.0,
+    "citation_count": 25,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-01-01"
+  },
+  {
+    "claim_id": "claim-49",
+    "old_score": 0.0111,
+    "new_score": 0.0111,
+    "delta": 0.0,
+    "citation_count": 25,
+    "evidence_strength": 0.35,
+    "testability_date": "2017-01-01"
+  },
+  {
+    "claim_id": "claim-61",
+    "old_score": 0.0088,
+    "new_score": 0.0088,
+    "delta": 0.0,
+    "citation_count": 23,
+    "evidence_strength": 0.65,
+    "testability_date": "2018-04-01"
+  },
+  {
+    "claim_id": "claim-25",
+    "old_score": 0.0087,
+    "new_score": 0.0087,
+    "delta": 0.0,
+    "citation_count": 85,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-26",
+    "old_score": 0.0087,
+    "new_score": 0.0087,
+    "delta": 0.0,
+    "citation_count": 85,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-30",
+    "old_score": 0.0081,
+    "new_score": 0.0081,
+    "delta": 0.0,
+    "citation_count": 62,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-31",
+    "old_score": 0.0079,
+    "new_score": 0.0079,
+    "delta": 0.0,
+    "citation_count": 58,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-35",
+    "old_score": 0.0074,
+    "new_score": 0.0074,
+    "delta": 0.0,
+    "citation_count": 45,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-37",
+    "old_score": 0.0074,
+    "new_score": 0.0074,
+    "delta": 0.0,
+    "citation_count": 44,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-42",
+    "old_score": 0.0071,
+    "new_score": 0.0071,
+    "delta": 0.0,
+    "citation_count": 37,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-43",
+    "old_score": 0.0071,
+    "new_score": 0.0071,
+    "delta": 0.0,
+    "citation_count": 37,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-57",
+    "old_score": 0.0063,
+    "new_score": 0.0063,
+    "delta": 0.0,
+    "citation_count": 25,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-60",
+    "old_score": 0.0062,
+    "new_score": 0.0062,
+    "delta": 0.0,
+    "citation_count": 23,
+    "evidence_strength": 0.35,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-03",
+    "old_score": 0.0061,
+    "new_score": 0.0061,
+    "delta": 0.0,
+    "citation_count": 2010,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-04",
+    "old_score": 0.0061,
+    "new_score": 0.0061,
+    "delta": 0.0,
+    "citation_count": 2010,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-23",
+    "old_score": 0.0052,
+    "new_score": 0.0052,
+    "delta": 0.0,
+    "citation_count": 136,
+    "evidence_strength": 0.65,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-24",
+    "old_score": 0.005,
+    "new_score": 0.005,
+    "delta": 0.0,
+    "citation_count": 121,
+    "evidence_strength": 0.65,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-lc04",
+    "old_score": 0.0,
+    "new_score": 0.0041,
+    "delta": 0.0041,
+    "citation_count": 163,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-21",
+    "old_score": 0.004,
+    "new_score": 0.004,
+    "delta": 0.0,
+    "citation_count": 138,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-22",
+    "old_score": 0.004,
+    "new_score": 0.004,
+    "delta": 0.0,
+    "citation_count": 138,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-27",
+    "old_score": 0.0035,
+    "new_score": 0.0035,
+    "delta": 0.0,
+    "citation_count": 79,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-32",
+    "old_score": 0.0031,
+    "new_score": 0.0031,
+    "delta": 0.0,
+    "citation_count": 47,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-33",
+    "old_score": 0.0031,
+    "new_score": 0.0031,
+    "delta": 0.0,
+    "citation_count": 47,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-34",
+    "old_score": 0.0031,
+    "new_score": 0.0031,
+    "delta": 0.0,
+    "citation_count": 47,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-36",
+    "old_score": 0.0031,
+    "new_score": 0.0031,
+    "delta": 0.0,
+    "citation_count": 45,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-39",
+    "old_score": 0.003,
+    "new_score": 0.003,
+    "delta": 0.0,
+    "citation_count": 41,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-40",
+    "old_score": 0.003,
+    "new_score": 0.003,
+    "delta": 0.0,
+    "citation_count": 41,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-41",
+    "old_score": 0.003,
+    "new_score": 0.003,
+    "delta": 0.0,
+    "citation_count": 40,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-45",
+    "old_score": 0.0027,
+    "new_score": 0.0027,
+    "delta": 0.0,
+    "citation_count": 27,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-52",
+    "old_score": 0.0027,
+    "new_score": 0.0027,
+    "delta": 0.0,
+    "citation_count": 27,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-53",
+    "old_score": 0.0027,
+    "new_score": 0.0027,
+    "delta": 0.0,
+    "citation_count": 27,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-46",
+    "old_score": 0.0026,
+    "new_score": 0.0026,
+    "delta": 0.0,
+    "citation_count": 26,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-47",
+    "old_score": 0.0026,
+    "new_score": 0.0026,
+    "delta": 0.0,
+    "citation_count": 26,
+    "evidence_strength": 0.35,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-19",
+    "old_score": 0.0022,
+    "new_score": 0.0022,
+    "delta": 0.0,
+    "citation_count": 155,
+    "evidence_strength": 0.65,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-20",
+    "old_score": 0.0022,
+    "new_score": 0.0022,
+    "delta": 0.0,
+    "citation_count": 155,
+    "evidence_strength": 0.65,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-50",
+    "old_score": 0.0014,
+    "new_score": 0.0014,
+    "delta": 0.0,
+    "citation_count": 24,
+    "evidence_strength": 0.65,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-51",
+    "old_score": 0.0014,
+    "new_score": 0.0014,
+    "delta": 0.0,
+    "citation_count": 24,
+    "evidence_strength": 0.65,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-58",
+    "old_score": 0.0005,
+    "new_score": 0.0005,
+    "delta": 0.0,
+    "citation_count": 24,
+    "evidence_strength": 0.95,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-59",
+    "old_score": 0.0005,
+    "new_score": 0.0005,
+    "delta": 0.0,
+    "citation_count": 24,
+    "evidence_strength": 0.95,
+    "testability_date": "2015-05-01"
+  },
+  {
+    "claim_id": "claim-11",
+    "old_score": 0.0004,
+    "new_score": 0.0004,
+    "delta": 0.0,
+    "citation_count": 387,
+    "evidence_strength": 0.95,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-12",
+    "old_score": 0.0004,
+    "new_score": 0.0004,
+    "delta": 0.0,
+    "citation_count": 387,
+    "evidence_strength": 0.95,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-13",
+    "old_score": 0.0004,
+    "new_score": 0.0004,
+    "delta": 0.0,
+    "citation_count": 387,
+    "evidence_strength": 0.95,
+    "testability_date": "2012-09-01"
+  },
+  {
+    "claim_id": "claim-lc02",
+    "old_score": 0.0,
+    "new_score": 0.0,
+    "delta": 0,
+    "citation_count": 0,
+    "evidence_strength": 0.65,
+    "testability_date": "2020-01-01"
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "timestamp": "2026-05-07T22:50:23.775248",
+  "checks": [
+    {
+      "name": "All claims scored",
+      "target": "50+ claims with Brandolini scores",
+      "actual": 68,
+      "passed": true,
+      "detail": "68 claims have Brandolini scores"
+    },
+    {
+      "name": "Full lifecycle claims",
+      "target": "5+ claims with vacuous -> testable -> tested -> terminal",
+      "actual": 10,
+      "passed": true,
+      "detail": "10 claims have full lifecycle"
+    },
+    {
+      "name": "Face validity (known claims in top-10)",
+      "target": "At least 1 known problematic claim in top-10 Brandolini",
+      "actual": [
+        "claim-lc05",
+        "claim-lc03"
+      ],
+      "passed": true,
+      "detail": "Found 2 known problematic claims in top-10: {'claim-lc05', 'claim-lc03'}"
+    },
+    {
+      "name": "Scoring stability",
+      "target": "Top-10 ranking stable across tau variants (>=60% overlap)",
+      "actual": true,
+      "passed": true,
+      "detail": "Stable=True, overlaps: tau=1.5=90.0%, tau=2.0=100.0%, tau=5.0=100.0%, tau=10.0=90.0%"
+    },
+    {
+      "name": "Transition coverage",
+      "target": "All claims have at least 1 transition",
+      "actual": 68,
+      "passed": true,
+      "detail": "68 claims have computed transitions"
+    },
+    {
+      "name": "Capability linkage",
+      "target": "Capabilities linked to claims via ENABLES_TESTING",
+      "actual": 12,
+      "passed": true,
+      "detail": "12 capabilities linked to claims"
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}

@@ -1,0 +1,1863 @@
+[
+  {
+    "id": "claim-01",
+    "subject": "Swin-Unet",
+    "predicate": "SEGMENTS",
+    "object": "multi-organ and cardiac structures in medical images",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "experiments on multi-organ and cardiac segmentation tasks demonstrate that the pure Transformer-based U-shaped Encoder-Decoder network outperforms those methods with full-convolution or the combination of transformer and convolution",
+    "source_paper_ids": [
+      "ea7cfe7f2340584cbe653da6077ee7c213e49b92"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2021-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-05"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-02",
+    "subject": "Swin-Unet",
+    "predicate": "OUTPERFORMS",
+    "object": "full-convolution and hybrid transformer-convolution methods for medical image segmentation",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "the pure Transformer-based U-shaped Encoder-Decoder network outperforms those methods with full-convolution or the combination of transformer and convolution",
+    "source_paper_ids": [
+      "ea7cfe7f2340584cbe653da6077ee7c213e49b92"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2021-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-05"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-03",
+    "subject": "CLAM (clustering-constrained-attention multiple-instance learning)",
+    "predicate": "CLASSIFIES",
+    "object": "whole-slide images for renal cell carcinoma and non-small-cell lung cancer subtyping and lymph node metastasis detection",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "it can be used to localize well-known morphological features on WSIs without the need for spatial labels, that it overperforms standard weakly supervised classification algorithms and that it is adaptable to independent test cohorts",
+    "source_paper_ids": [
+      "3e358c3033908a9506e7f1e3cf29283e359f43d6"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-04",
+    "subject": "CLAM",
+    "predicate": "DETECTS",
+    "object": "lymph node metastasis from whole-slide pathology images using only slide-level labels",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "applying CLAM to the subtyping of renal cell carcinoma and non-small-cell lung cancer as well as the detection of lymph node metastasis",
+    "source_paper_ids": [
+      "3e358c3033908a9506e7f1e3cf29283e359f43d6"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-05",
+    "subject": "R2U-Net (Recurrent Residual U-Net)",
+    "predicate": "SEGMENTS",
+    "object": "retinal blood vessels, skin cancer lesions, and lung lesions in medical images",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "The experimental results show superior performance on segmentation tasks compared to equivalent models including U-Net and residual U-Net (ResU-Net)",
+    "source_paper_ids": [
+      "27c761258329eddb90b64d52679ff190cb4527b5"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2018-01-01",
+    "capability_deps": [
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-06",
+    "subject": "R2U-Net",
+    "predicate": "OUTPERFORMS",
+    "object": "U-Net and ResU-Net for medical image segmentation tasks",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "The experimental results show superior performance on segmentation tasks compared to equivalent models including U-Net and residual U-Net (ResU-Net)",
+    "source_paper_ids": [
+      "27c761258329eddb90b64d52679ff190cb4527b5"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2018-01-01",
+    "capability_deps": [
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-07",
+    "subject": "DoubleU-Net",
+    "predicate": "SEGMENTS",
+    "object": "colonoscopy polyps, dermoscopy lesions, and microscopy images",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "DoubleU-Net outperforms U-Net and the baseline models. Moreover, DoubleU-Net produces more accurate segmentation masks, especially in the case of the CVC-ClinicDB and MICCAI 2015 segmentation challenge datasets",
+    "source_paper_ids": [
+      "61af9ff6ec3dbb5299455746a1c63588ccf62cf8"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-08",
+    "subject": "DoubleU-Net",
+    "predicate": "OUTPERFORMS",
+    "object": "U-Net and baseline models for polyp and lesion segmentation",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "DoubleU-Net outperforms U-Net and the baseline models",
+    "source_paper_ids": [
+      "61af9ff6ec3dbb5299455746a1c63588ccf62cf8"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-09",
+    "subject": "CheXzero (self-supervised chest X-ray model)",
+    "predicate": "MATCHES_PERFORMANCE_OF",
+    "object": "radiologists for pathology classification on chest X-rays without explicit annotations",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "a self-supervised model trained on chest X-ray images that lack explicit annotations performs pathology-classification tasks with accuracies comparable to those of radiologists",
+    "source_paper_ids": [
+      "76120de60a9e59c23a372457a056da3c220c64b6"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-04",
+      "cap-09",
+      "cap-15"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-10",
+    "subject": "CheXzero",
+    "predicate": "OUTPERFORMS",
+    "object": "fully supervised models in detection of 3 out of 8 pathologies on chest X-rays",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "the self-supervised model outperformed a fully supervised model in the detection of three pathologies (out of eight), and the performance generalized to pathologies that were not explicitly annotated",
+    "source_paper_ids": [
+      "76120de60a9e59c23a372457a056da3c220c64b6"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-04",
+      "cap-09",
+      "cap-15"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-11",
+    "subject": "Lunit AI mammography algorithm",
+    "predicate": "DETECTS",
+    "object": "breast cancer in mammography with higher accuracy than radiologists",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": 0.959,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 170230,
+    "source_sentence": "The AI standalone performance was AUROC 0.959 overall... significantly higher than that of the radiologists without AI assistance (0.810)",
+    "source_paper_ids": [
+      "474f71b275c040d6c7d68c037faa35f3070b9a47"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-12",
+    "subject": "Lunit AI mammography algorithm",
+    "predicate": "OUTPERFORMS",
+    "object": "radiologists in detecting T1 and node-negative breast cancers",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": 0.91,
+      "specificity": null,
+      "auc": 0.94,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 320,
+    "source_sentence": "AI was better in detection of T1 cancers (73 [91%] vs 59 [74%] of 80; p=0.0039) or node-negative cancers (104 [87%] vs 88 [74%] of 119; p=0.0025) than radiologists",
+    "source_paper_ids": [
+      "474f71b275c040d6c7d68c037faa35f3070b9a47"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-13",
+    "subject": "Lunit AI-assisted mammography",
+    "predicate": "ENABLES",
+    "object": "improved radiologist performance from AUC 0.810 to 0.881 when used as diagnostic support",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": 0.881,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 320,
+    "source_sentence": "With the assistance of AI, radiologists' performance was improved to 0.881 (0.850-0.911; p<0.0001)",
+    "source_paper_ids": [
+      "474f71b275c040d6c7d68c037faa35f3070b9a47"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-14",
+    "subject": "Google deep learning chest radiograph models",
+    "predicate": "DETECTS",
+    "object": "pneumothorax, opacity, nodule/mass, and fracture on chest radiographs",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": 0.95,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 759611,
+    "source_sentence": "population-adjusted areas under the receiver operating characteristic curve for pneumothorax, nodule or mass, airspace opacity, and fracture were 0.95, 0.72, 0.91, and 0.86",
+    "source_paper_ids": [
+      "418c5d2608c07a758d6e2200eaf3d105eeaba869"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2019-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-04"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-15",
+    "subject": "Google deep learning chest radiograph models",
+    "predicate": "MATCHES_PERFORMANCE_OF",
+    "object": "expert radiologists for clinically relevant chest radiograph findings",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": 0.94,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 1962,
+    "source_sentence": "Expert-level models for detecting clinically relevant chest radiograph findings were developed for this study by using adjudicated reference standards",
+    "source_paper_ids": [
+      "418c5d2608c07a758d6e2200eaf3d105eeaba869"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2019-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-04"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-16",
+    "subject": "Multiparametric echocardiography score",
+    "predicate": "DIAGNOSES",
+    "object": "cardiac amyloidosis in patients with AL amyloidosis",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": 0.9,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 1187,
+    "source_sentence": "A multivariable logistic regression model incorporating relative wall thickness, E wave/e' wave ratio, longitudinal strain, and TAPSE had the greatest diagnostic performance in AL amyloidosis (area under the curve: 0.90)",
+    "source_paper_ids": [
+      "72116d97ee0ce2f80cda97d07ee948a13d71610d"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2019-01-01",
+    "capability_deps": [],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-17",
+    "subject": "Multiparametric echocardiography score",
+    "predicate": "DIAGNOSES",
+    "object": "cardiac amyloidosis in patients with increased heart wall thickness",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": 0.8,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 1187,
+    "source_sentence": "the addition of septal apical-to-base ratio yielded the best diagnostic accuracy in the increased heart wall thickness group (area under the curve: 0.80; 95% CI: 0.85 to 0.90)",
+    "source_paper_ids": [
+      "72116d97ee0ce2f80cda97d07ee948a13d71610d"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2019-01-01",
+    "capability_deps": [],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-18",
+    "subject": "Transformer-based self-supervised federated learning",
+    "predicate": "CLASSIFIES",
+    "object": "retinal, dermatology, and chest X-ray images with improved robustness against data heterogeneity",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "under severe data heterogeneity, our method achieves an improvement of 5.06%, 1.53% and 4.58% in test accuracy on retinal, dermatology and chest X-ray classification compared to the supervised baseline with ImageNet pre-training",
+    "source_paper_ids": [
+      "66ecb9a6e55d2d1997cf4c06a1261ffbd76cf893"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-05"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-19",
+    "subject": "Deep learning image reconstruction (DLIR) for ultra-low-dose chest CT",
+    "predicate": "DETECTS",
+    "object": "lung nodules with higher detection rate than conventional reconstruction methods",
+    "hedging": "definitive",
+    "context": "prospective",
+    "metrics": {
+      "sensitivity": 0.758,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 203,
+    "source_sentence": "The nodule detection rates of FBP reconstruction, ASIR-V-80%, and DLIR-H were 62.5%, 73.3%, and 75.8%, respectively (P < .001)",
+    "source_paper_ids": [
+      "3d63fefd58b49d39c8d84b13a6aa6e147cbd6667"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-20",
+    "subject": "DLIR high-strength",
+    "predicate": "OUTPERFORMS",
+    "object": "ASIR-V for lung nodule detection and measurement accuracy on ultra-low-dose chest CT",
+    "hedging": "definitive",
+    "context": "prospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 203,
+    "source_sentence": "deep learning image reconstruction reduced image noise, increased nodule detection rate, and improved measurement accuracy on ultra-low-dose chest CT images",
+    "source_paper_ids": [
+      "3d63fefd58b49d39c8d84b13a6aa6e147cbd6667"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-21",
+    "subject": "Standalone AI for screening mammography",
+    "predicate": "MATCHES_PERFORMANCE_OF",
+    "object": "radiologists for breast cancer detection on digital mammography",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": 0.87,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 1108328,
+    "source_sentence": "Pooled AUCs were significantly higher for standalone AI than radiologists in the six reader studies on digital mammography (0.87 vs 0.81, P = .002)",
+    "source_paper_ids": [
+      "68baf4e9e99174a6c5220e40c01c6d238dd79033"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "2023-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-22",
+    "subject": "Standalone AI for DBT screening",
+    "predicate": "OUTPERFORMS",
+    "object": "radiologists for breast cancer detection on digital breast tomosynthesis",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": 0.9,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "Four studies on DBT showed significantly higher AUCs in AI compared with radiologists (0.90 vs 0.79, P < .001)",
+    "source_paper_ids": [
+      "68baf4e9e99174a6c5220e40c01c6d238dd79033"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2023-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-23",
+    "subject": "R2AU-Net",
+    "predicate": "SEGMENTS",
+    "object": "skin lesions, retinal vessels, and lung nodules in multimodal medical images",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "Experimental results show that R2AU-Net achieves much better performance than other improved U-Net algorithms for multimodal medical image segmentation",
+    "source_paper_ids": [
+      "caddc1f0c89fdcbe69b1c0307fc8fa4f0d2608ce"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2021-01-01",
+    "capability_deps": [
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-24",
+    "subject": "AdaResU-Net",
+    "predicate": "SEGMENTS",
+    "object": "medical images with better accuracy using less than 30% of U-Net trainable parameters",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "Results show that the AdaResU-Net achieves better segmentation performance with less than 30% the number of trainable parameters",
+    "source_paper_ids": [
+      "ea5e210800606667e67f11b3249faf45d1604e55"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-25",
+    "subject": "UNet+Xception COVID-19 detection system",
+    "predicate": "DETECTS",
+    "object": "COVID-19 from chest X-ray scans using segmentation-based classification",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": 0.998,
+      "accuracy": 0.9745,
+      "f1": 0.9743,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "The best performing segmentation-based classification model was UNet+Xception, which exhibited the accuracy, precision, recall, F1-score, and AUC of 97.45%, 97.46%, 97.45%, 97.43%, and 0.998",
+    "source_paper_ids": [
+      "3b3a30718a8d7af5da38e742e2df110cb8d86419"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-26",
+    "subject": "UNet segmentation for COVID-19",
+    "predicate": "SEGMENTS",
+    "object": "lung regions in chest X-rays for COVID-19 detection",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": 0.99,
+      "accuracy": 0.9635,
+      "f1": null,
+      "dice": 0.9488
+    },
+    "sample_size": null,
+    "source_sentence": "The best performing segmentation model was UNet, which exhibited the accuracy, loss, Dice, Jaccard, and AUC of 96.35%, 0.15%, 94.88%, 90.38%, and 0.99",
+    "source_paper_ids": [
+      "3b3a30718a8d7af5da38e742e2df110cb8d86419"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-27",
+    "subject": "Dual attention CNN for lung nodule detection",
+    "predicate": "DETECTS",
+    "object": "lung nodules in CT scans with state-of-the-art accuracy",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "our model surpasses recent models and achieves state-of-the-art accuracy in lung nodule detection and classification tasks",
+    "source_paper_ids": [
+      "6e9bfd17e936463408e0ed0571c7b8d5ae6e4c85"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2024-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-28",
+    "subject": "EFFResNet-ViT",
+    "predicate": "CLASSIFIES",
+    "object": "brain tumors in CE-MRI with 99.31% accuracy",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": 0.9931,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "EFFResNet-ViT achieved state-of-the-art performance, with accuracies of 99.31% and 92.54% on the BT CE-MRI and retinal datasets, respectively",
+    "source_paper_ids": [
+      "9998291d71f4e8ddf59f4b016b19df1f848eeed1"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2025-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-29",
+    "subject": "EFFResNet-ViT",
+    "predicate": "CLASSIFIES",
+    "object": "retinal diseases from ophthalmological images with 92.54% accuracy",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": 0.9254,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "EFFResNet-ViT achieved state-of-the-art performance, with accuracies of 99.31% and 92.54% on the BT CE-MRI and retinal datasets, respectively",
+    "source_paper_ids": [
+      "9998291d71f4e8ddf59f4b016b19df1f848eeed1"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2025-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-05"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-30",
+    "subject": "DRU-Net",
+    "predicate": "SEGMENTS",
+    "object": "skin lesions and brain MRI structures with fewer parameters than DenseNet-based methods",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "our method achieves significantly higher segmentation accuracy with fewer number of model parameters than DenseNet and AttnNet",
+    "source_paper_ids": [
+      "13bf815c6c692c67b14b581480326e60514784ae"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-31",
+    "subject": "Deep Label Fusion (DLF)",
+    "predicate": "SEGMENTS",
+    "object": "medial temporal lobe subregions and lumbar vertebrae across MRI and CT modalities",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "DLF achieves comparable segmentation accuracy to nnU-Net, the state-of-the-art DCNN pipeline, when evaluated on a dataset with similar characteristics to the training datasets, while outperforming nnU-Net on tasks that involve generalization to datasets with different characteristics",
+    "source_paper_ids": [
+      "d8e9ac59107ba51551de6aab4fb9799a6f838fa0"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-32",
+    "subject": "CHARM (Cryosection Histopathology Assessment and Review Machine)",
+    "predicate": "DETECTS",
+    "object": "malignant cells in glioma cryosection slides with AUROC 0.98",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": 0.98,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 1524,
+    "source_sentence": "Our CHARM models successfully identified malignant cells (AUROC = 0.98 +/- 0.01 in the independent validation cohort)",
+    "source_paper_ids": [
+      "2d4f080aa4b2622c7ed75bd63c02994d0fd23c6a"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2023-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-33",
+    "subject": "CHARM",
+    "predicate": "CLASSIFIES",
+    "object": "IDH-mutant vs wild-type gliomas from cryosection histopathology with AUROC 0.79-0.82",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": 0.82,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 1524,
+    "source_sentence": "distinguished isocitrate dehydrogenase (IDH)-mutant tumors from wild type (AUROC = 0.79-0.82), classified three major types of molecularly defined gliomas (AUROC = 0.88-0.93)",
+    "source_paper_ids": [
+      "2d4f080aa4b2622c7ed75bd63c02994d0fd23c6a"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2023-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-34",
+    "subject": "CHARM",
+    "predicate": "PREDICTS",
+    "object": "genetic alterations in low-grade glioma (ATRX, TP53, CIC mutations, CDKN2A/B deletion, 1p/19q codeletion) from cryosection images",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 1524,
+    "source_sentence": "CHARM further predicts clinically important genetic alterations in low-grade glioma, including ATRX, TP53, and CIC mutations, CDKN2A/B homozygous deletion, and 1p/19q codeletion via cryosection images",
+    "source_paper_ids": [
+      "2d4f080aa4b2622c7ed75bd63c02994d0fd23c6a"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2023-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-35",
+    "subject": "T-Net",
+    "predicate": "SEGMENTS",
+    "object": "retinal vessels, skin lesions, and digestive tract polyps with orders of magnitude fewer parameters than alternatives",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "T-Net is quite competitive, outperforming alternatives with two or even three orders of magnitude more trainable parameters",
+    "source_paper_ids": [
+      "ec1182b883c25d70818720a59c5af90fca788f80"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-36",
+    "subject": "Federated learning GoogLeNet for brain tumor classification",
+    "predicate": "CLASSIFIES",
+    "object": "glioma, meningioma, pituitary tumors, and no-tumor in brain MRI with 94% accuracy",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": 0.94,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "The proposed approach achieves 94% classification accuracy",
+    "source_paper_ids": [
+      "d923fadd2cd164bfaa320f1bb1f84b7e740de8a6"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2025-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-37",
+    "subject": "DMCNN (Deep Multiscale CNN)",
+    "predicate": "SEGMENTS",
+    "object": "medical images with improved accuracy through multiscale feature extraction",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "Simulation results show that the new method can boost the segmentation accuracy. And, it has strong robustness compared with other segmentation methods",
+    "source_paper_ids": [
+      "79ec996d53d400953c9647e78d12bec4681b1e48"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2019-01-01",
+    "capability_deps": [
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-38",
+    "subject": "Multi-modal transformer (ViT/DEiT/BEiT + GPT-2)",
+    "predicate": "ENABLES",
+    "object": "automated medical report generation from chest X-ray images outperforming recurrent models",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "Results show that our model is performing better than the recurrent models in terms of report generation, answer similarity, and word overlap metrics",
+    "source_paper_ids": [
+      "eadd7f25a5ddb72c72cf4446e1b80a1d58ea675c"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2024-01-01",
+    "capability_deps": [
+      "cap-05",
+      "cap-08"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-39",
+    "subject": "AI-driven retinal image analysis",
+    "predicate": "PREDICTS",
+    "object": "cardiovascular risk factors and cardiovascular events from retinal fundus images",
+    "hedging": "likely",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": 0.89,
+      "specificity": 0.7,
+      "auc": 0.87,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "AI-driven analysis of retinal images can accurately predict cardiovascular risk factors, cardiovascular events, and metabolic diseases, surpassing traditional diagnostic methods in some cases. These models achieved AUC values ranging from 0.71 to 0.87",
+    "source_paper_ids": [
+      "7ded534f871f0358483003416b21dfe9ff58a158"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2024-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-40",
+    "subject": "AI-driven retinal image analysis",
+    "predicate": "PREDICTS",
+    "object": "metabolic diseases from retinal fundus imaging with AUC 0.71-0.87",
+    "hedging": "likely",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": 0.71,
+      "specificity": 0.4,
+      "auc": 0.71,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "These models achieved area under the curve (AUC) values ranging from 0.71 to 0.87, sensitivity between 71% and 89%, and specificity between 40% and 70%",
+    "source_paper_ids": [
+      "7ded534f871f0358483003416b21dfe9ff58a158"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2024-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-41",
+    "subject": "HSVFC (Hybridized Support Vector-based Random Forest Classifier)",
+    "predicate": "CLASSIFIES",
+    "object": "brain tumors (high-grade, low-grade) and brain stroke (acute, sub-acute) in MRI images",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": 0.883,
+      "f1": 0.91,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "The proposed methodology successfully achieves a reliable accuracy of 88.3% for classifying brain tumor cases and 99.2% for brain stroke classification",
+    "source_paper_ids": [
+      "28cd1c36db84aa31e67b709484b8ac193aebe668"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-42",
+    "subject": "Deep learning algorithms for prostate MRI segmentation",
+    "predicate": "SEGMENTS",
+    "object": "whole prostate gland with mean Dice 0.90, comparable to expert radiologists",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": 0.9
+    },
+    "sample_size": null,
+    "source_sentence": "The vast majority of published deep learning algorithms for whole prostate gland segmentation (39/42 or 93%) had a DSC at or above expert level (DSC >= 0.86). The mean DSC was 0.90 +/- 0.04 for whole prostate gland segmentation",
+    "source_paper_ids": [
+      "ce4d7ebac586f70a9d952975954dd9238756fd49"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "2024-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-02"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-43",
+    "subject": "Deep learning algorithms for prostate MRI segmentation",
+    "predicate": "MATCHES_PERFORMANCE_OF",
+    "object": "expert radiologists for prostate gland segmentation across MRI vendors",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": 0.9
+    },
+    "sample_size": null,
+    "source_sentence": "Deep learning algorithms for prostate MRI segmentation demonstrated comparable accuracy to expert radiologists despite varying parameters",
+    "source_paper_ids": [
+      "ce4d7ebac586f70a9d952975954dd9238756fd49"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "2024-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-02"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-44",
+    "subject": "Improved Swin Transformer",
+    "predicate": "CLASSIFIES",
+    "object": "medical images with 80.76% accuracy using adaptive attention for high-dimensional features",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": 0.8076,
+      "f1": 0.7646,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "The proposed algorithm reached 80.76% accuracy, 80.28% precision, 78.04% recall, 76.46% F1-Score and 73.46% critical success index",
+    "source_paper_ids": [
+      "34a6a6d96fc891793afbe7577352939816dc3154"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2025-01-01",
+    "capability_deps": [
+      "cap-05"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-45",
+    "subject": "CA-ISNet (Category Attention Instance Segmentation Network)",
+    "predicate": "SEGMENTS",
+    "object": "four cardiac chambers in fetal echocardiography images",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": 0.4564,
+      "f1": null,
+      "dice": 0.7811
+    },
+    "sample_size": 319,
+    "source_sentence": "our method can achieve superior segmentation performance against state-of-the-art methods. Specifically, using fivefold cross-validation, our model achieves Dice coefficients of 0.7956, 0.7619, 0.8199, 0.7470 for the four cardiac chambers, and with an average precision of 45.64%",
+    "source_paper_ids": [
+      "f36f9c3034df05de3e623457d39b00155461d09b"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2021-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-46",
+    "subject": "Deep learning model for ACL rupture detection",
+    "predicate": "DIAGNOSES",
+    "object": "anterior cruciate ligament ruptures on knee MRI with AUC 0.980",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": 0.951,
+      "specificity": 0.951,
+      "auc": 0.98,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 22767,
+    "source_sentence": "The model achieved an area under the receiver operating characteristic curve of 0.980 and a sensitivity and specificity of 95.1%",
+    "source_paper_ids": [
+      "8839b26b8ab22805cac2b9fc2f3c88a71974eede"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2023-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-47",
+    "subject": "Deep learning model for ACL rupture detection with AI assistance",
+    "predicate": "ENABLES",
+    "object": "clinician diagnostic accuracy exceeding 96% for ACL ruptures across all expertise levels",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": 0.96,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 3800,
+    "source_sentence": "The AI assistance significantly improved the accuracy of all clinicians, exceeding 96%. Additionally, a notable reduction in diagnostic time was observed",
+    "source_paper_ids": [
+      "8839b26b8ab22805cac2b9fc2f3c88a71974eede"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2023-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-48",
+    "subject": "Deep learning COVID-19 CXR diagnostic system",
+    "predicate": "DETECTS",
+    "object": "COVID-19 pneumonia on chest radiographs with 97% sensitivity and 94.3% overall accuracy",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": 0.97,
+      "specificity": null,
+      "auc": null,
+      "accuracy": 0.943,
+      "f1": 0.943,
+      "dice": null
+    },
+    "sample_size": 13675,
+    "source_sentence": "The proposed system achieved higher overall diagnostic accuracy (94.3%) than the radiologists (61.4% +/- 5.3%). The radiologists reached average sensitivities for COVID-19 pneumonia of 53.2% +/- 11.2%, which were significantly lower than the results achieved by the algorithm (97.0%)",
+    "source_paper_ids": [
+      "c351beed5b6182b247454b546ee8bfa31166c24e"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-04"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-49",
+    "subject": "Deep learning COVID-19 CXR system",
+    "predicate": "OUTPERFORMS",
+    "object": "radiologists (both consultants and residents) for COVID-19 pneumonia detection on chest X-rays",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": 0.97,
+      "specificity": null,
+      "auc": null,
+      "accuracy": 0.943,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 300,
+    "source_sentence": "The system showed robust accuracy for COVID-19 pneumonia detection on CXR and surpassed radiologists at various training levels",
+    "source_paper_ids": [
+      "c351beed5b6182b247454b546ee8bfa31166c24e"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-04"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-50",
+    "subject": "DLIR medium-strength for liver CT",
+    "predicate": "DETECTS",
+    "object": "hypovascular liver lesions <= 0.5cm with 93.9% accuracy vs 78.8% for iterative reconstruction",
+    "hedging": "definitive",
+    "context": "prospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": 0.938,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 50,
+    "source_sentence": "Medium-strength deep learning image reconstruction algorithm outperforms iterative reconstruction in the diagnostic accuracy of <= 0.5 cm hypovascular liver lesions (93.9% vs 78.8%)",
+    "source_paper_ids": [
+      "2fb7d7c2ed7a334231f463430d6eb8613ba6c66a"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2023-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-51",
+    "subject": "DLIR for liver CT",
+    "predicate": "OUTPERFORMS",
+    "object": "ASiR-V iterative reconstruction for hypovascular liver lesion detection and image quality",
+    "hedging": "definitive",
+    "context": "prospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": 0.938,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 50,
+    "source_sentence": "DLIR yields superior image quality and provides higher diagnostic accuracy compared to ASiR-V in the assessment of hypovascular liver lesions",
+    "source_paper_ids": [
+      "2fb7d7c2ed7a334231f463430d6eb8613ba6c66a"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2023-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-52",
+    "subject": "Deep learning lung nodule CAD system",
+    "predicate": "DETECTS",
+    "object": "lung nodules in chest CT with sensitivity 0.98 at 3.1 false positives per case",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": 0.98,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 1997,
+    "source_sentence": "The CAD system achieved sensitivity of 0.98/0.96 at 3.1/7.25 false positives per case on two public datasets",
+    "source_paper_ids": [
+      "ea08e171411477488f2bcc987d6343df5a91cde3"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-53",
+    "subject": "Deep learning lung nodule CAD as second reader",
+    "predicate": "ENABLES",
+    "object": "significantly improved lung nodule detection performance for radiologists when used as second reader",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "A second reader study showed that the use of this system significantly improved the detection ability of nodules that could be picked up clinically (p = 0.026)",
+    "source_paper_ids": [
+      "ea08e171411477488f2bcc987d6343df5a91cde3"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-54",
+    "subject": "RT-DETR model for diabetic retinopathy",
+    "predicate": "DETECTS",
+    "object": "diabetic retinopathy lesions with superior precision, recall, and mAP compared to YOLO and SSD models",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "Comparative evaluations with models such as YOLOv5, YOLOv8, SSD, and DETR demonstrate that RT-DETR achieves superior performance across precision, recall, mAP50, and mAP50-95 metrics",
+    "source_paper_ids": [
+      "a3f32d886f9e8ffd8125653799b5c9347a7877cd"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2025-01-01",
+    "capability_deps": [
+      "cap-05"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-55",
+    "subject": "LW-CTrans (lightweight CNN-Transformer hybrid)",
+    "predicate": "SEGMENTS",
+    "object": "stroke lesions, pancreas cancer, and brain tumors with Dice scores of 62.35%, 64.69%, and 83.75%",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": 0.8375
+    },
+    "sample_size": null,
+    "source_sentence": "LW-CTrans achieves Dices of 62.35+/-19.51%, 64.69+/-20.58% and 83.75+/-15.77% on the 3 datasets, respectively, outperforming 16 state-of-the-art methods",
+    "source_paper_ids": [
+      "32a7c3812832904e91f3e76c420c4520327689a0"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2025-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-05"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-56",
+    "subject": "LW-CTrans",
+    "predicate": "OUTPERFORMS",
+    "object": "16 state-of-the-art 3D segmentation methods with significantly fewer parameters (2.08-2.21M)",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "outperforming 16 state-of-the-art methods, and the numbers of parameters (2.08M, 2.14M and 2.21M on 3 datasets, respectively) are smaller than the non-lightweight 3D methods",
+    "source_paper_ids": [
+      "32a7c3812832904e91f3e76c420c4520327689a0"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2025-01-01",
+    "capability_deps": [
+      "cap-02",
+      "cap-05"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-57",
+    "subject": "Weakly supervised CNN with uncertainty guidance",
+    "predicate": "SEGMENTS",
+    "object": "skin lesions using only bounding box annotations, outperforming DeepCut and GrabCut",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "Our method achieved superior performance in comparison with the state-of-the-art learning based (DeepCut) and non-learning based (GrabCut) methods in terms of dice coefficient",
+    "source_paper_ids": [
+      "c3a2a4d9ba7a488bc9a727ab88149927e4c3e4c3"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2022-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-58",
+    "subject": "EvoU-Net (evolutionary U-Net)",
+    "predicate": "SEGMENTS",
+    "object": "prostate MRI images with less than 10% of U-Net parameters while outperforming it",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "EvoU-Net outperformed U-Net and AdaResU-Net while using less than 10% and 50% of trainable parameters respectively, for segmentation of a publicly available prostate MRI dataset",
+    "source_paper_ids": [
+      "f42e2168c7c20293a06451f194457fa7aef8603d"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-59",
+    "subject": "Optimized CNN with adaptive dropout",
+    "predicate": "SEGMENTS",
+    "object": "ultrasonic tomographic images and lumbar CT medical images with improved accuracy",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "The experimental results show that not only are the segmentation effects of the proposed method improved compared with those of the traditional machine learning and other deep learning methods but also the method has a high adaptive segmentation ability",
+    "source_paper_ids": [
+      "6926976f8970cfb6bab7fa8599df4272ab6275de"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-60",
+    "subject": "Unsupervised CNN for SPECT",
+    "predicate": "SEGMENTS",
+    "object": "bone structures in SPECT images without requiring segmentation ground truth labels",
+    "hedging": "definitive",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "We show that the method provides fast and high-quality bone segmentation in the context of single-photon emission computed tomography (SPECT) image",
+    "source_paper_ids": [
+      "04f30f968a063b8564c21b3f9221e28f9cfca5c8"
+    ],
+    "epistemic_state": "tested",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-61",
+    "subject": "AI-enabled retinal imaging systems",
+    "predicate": "DETECTS",
+    "object": "diabetic retinopathy and diabetes-related complications from retinal images",
+    "hedging": "likely",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "AI-enabled systems developed for high-throughput detection of diabetic retinopathy using digitized retinal images have become clinically adopted",
+    "source_paper_ids": [
+      "d2e4302269bb47281dc4ad4457da89b7314b96c9"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "2018-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-07"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-62",
+    "subject": "AI retinal image analysis",
+    "predicate": "PREDICTS",
+    "object": "risk of cardiovascular complications in diabetes patients from retinal images",
+    "hedging": "potentially",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "AI-assisted retinal image analysis has the potential to become a central tool for modern personalized medicine in patients with DM",
+    "source_paper_ids": [
+      "d2e4302269bb47281dc4ad4457da89b7314b96c9"
+    ],
+    "epistemic_state": "speculative",
+    "testability_date": "2024-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-07"
+    ],
+    "evidence_grade": 0.15
+  },
+  {
+    "id": "claim-lc01",
+    "subject": "Deep learning",
+    "predicate": "MATCHES_PERFORMANCE_OF",
+    "object": "ophthalmologists for diabetic retinopathy screening",
+    "hedging": "definitive",
+    "context": "rct",
+    "metrics": {
+      "sensitivity": 0.975,
+      "specificity": 0.934,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": 128175,
+    "source_sentence": "CNN achieves 97.5% sensitivity, 93.4% specificity; IDx-DR first autonomous AI diagnostic",
+    "source_paper_ids": [
+      "76120de60a9e59c23a372457a056da3c220c64b6"
+    ],
+    "epistemic_state": "confirmed",
+    "testability_date": "2015-01-01",
+    "capability_deps": [
+      "cap-01",
+      "cap-07"
+    ],
+    "evidence_grade": 0.85
+  },
+  {
+    "id": "claim-lc02",
+    "subject": "AI sepsis prediction model",
+    "predicate": "PREDICTS",
+    "object": "sepsis 6 hours before clinical recognition",
+    "hedging": "definitive",
+    "context": "real_world",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "Epic Sepsis Model missed 67% of sepsis cases; true in narrow retrospective settings but fails in deployment",
+    "source_paper_ids": [],
+    "epistemic_state": "qualified",
+    "testability_date": "2015-01-01",
+    "capability_deps": [
+      "cap-11"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-lc03",
+    "subject": "GPT-4",
+    "predicate": "DIAGNOSES",
+    "object": "medical conditions at expert level based on USMLE performance",
+    "hedging": "likely",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": 0.867,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "GPT-4 scores 86.7% on USMLE Step 1 but hallucination risks prevent clinical deployment",
+    "source_paper_ids": [
+      "6052486bc9144dc1730c12bf35323af3792a1fd0"
+    ],
+    "epistemic_state": "qualified",
+    "testability_date": "2023-03-14",
+    "capability_deps": [
+      "cap-18",
+      "cap-19"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-lc04",
+    "subject": "Federated learning",
+    "predicate": "ENABLES",
+    "object": "privacy-preserving multi-institutional clinical AI training",
+    "hedging": "likely",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "FL works for specific tasks; communication overhead, heterogeneity, and inference attacks remain unsolved in general case",
+    "source_paper_ids": [
+      "66ecb9a6e55d2d1997cf4c06a1261ffbd76cf893"
+    ],
+    "epistemic_state": "qualified",
+    "testability_date": "2020-01-01",
+    "capability_deps": [
+      "cap-01"
+    ],
+    "evidence_grade": 0.65
+  },
+  {
+    "id": "claim-lc05",
+    "subject": "Transformer architectures",
+    "predicate": "OUTPERFORMS",
+    "object": "CNNs for medical image segmentation",
+    "hedging": "likely",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "Transformers match or exceed CNNs on large datasets but underperform on small datasets",
+    "source_paper_ids": [
+      "ea7cfe7f2340584cbe653da6077ee7c213e49b92"
+    ],
+    "epistemic_state": "qualified",
+    "testability_date": "2021-01-01",
+    "capability_deps": [
+      "cap-05",
+      "cap-02"
+    ],
+    "evidence_grade": 0.35
+  },
+  {
+    "id": "claim-lc06",
+    "subject": "AI-generated pathology reports",
+    "predicate": "MATCHES_PERFORMANCE_OF",
+    "object": "human pathologist reports for routine cases",
+    "hedging": "likely",
+    "context": "retrospective",
+    "metrics": {
+      "sensitivity": null,
+      "specificity": null,
+      "auc": null,
+      "accuracy": null,
+      "f1": null,
+      "dice": null
+    },
+    "sample_size": null,
+    "source_sentence": "True for routine cases; fails for rare diagnoses and nuanced clinical context",
+    "source_paper_ids": [
+      "3e358c3033908a9506e7f1e3cf29283e359f43d6"
+    ],
+    "epistemic_state": "qualified",
+    "testability_date": "2024-01-01",
+    "capability_deps": [
+      "cap-21"
+    ],
+    "evidence_grade": 0.35
+  }
+]

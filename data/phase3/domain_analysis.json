@@ -1,0 +1,372 @@
+{
+  "feasibility_jump_rate": {
+    "2012": {
+      "total_transitions": 45,
+      "to_testable": 25,
+      "to_tested": 0,
+      "to_terminal": 0
+    },
+    "2013": {
+      "total_transitions": 0,
+      "to_testable": 0,
+      "to_tested": 0,
+      "to_terminal": 0
+    },
+    "2014": {
+      "total_transitions": 0,
+      "to_testable": 0,
+      "to_tested": 0,
+      "to_terminal": 0
+    },
+    "2015": {
+      "total_transitions": 23,
+      "to_testable": 18,
+      "to_tested": 0,
+      "to_terminal": 0
+    },
+    "2016": {
+      "total_transitions": 0,
+      "to_testable": 0,
+      "to_tested": 0,
+      "to_terminal": 0
+    },
+    "2017": {
+      "total_transitions": 17,
+      "to_testable": 14,
+      "to_tested": 0,
+      "to_terminal": 0
+    },
+    "2018": {
+      "total_transitions": 6,
+      "to_testable": 4,
+      "to_tested": 2,
+      "to_terminal": 0
+    },
+    "2019": {
+      "total_transitions": 7,
+      "to_testable": 2,
+      "to_tested": 5,
+      "to_terminal": 0
+    },
+    "2020": {
+      "total_transitions": 19,
+      "to_testable": 1,
+      "to_tested": 16,
+      "to_terminal": 2
+    },
+    "2021": {
+      "total_transitions": 6,
+      "to_testable": 0,
+      "to_tested": 5,
+      "to_terminal": 1
+    },
+    "2022": {
+      "total_transitions": 22,
+      "to_testable": 2,
+      "to_tested": 16,
+      "to_terminal": 3
+    },
+    "2023": {
+      "total_transitions": 12,
+      "to_testable": 2,
+      "to_tested": 9,
+      "to_terminal": 1
+    },
+    "2024": {
+      "total_transitions": 10,
+      "to_testable": 0,
+      "to_tested": 7,
+      "to_terminal": 3
+    },
+    "2025": {
+      "total_transitions": 7,
+      "to_testable": 0,
+      "to_tested": 7,
+      "to_terminal": 0
+    },
+    "2026": {
+      "total_transitions": 0,
+      "to_testable": 0,
+      "to_tested": 0,
+      "to_terminal": 0
+    }
+  },
+  "brandolini_gap_by_subdomain": [
+    {
+      "subdomain": "SEGMENTS",
+      "production": 17,
+      "validation": 1,
+      "gap_ratio": 17.0,
+      "unvalidated": 16
+    },
+    {
+      "subdomain": "DETECTS",
+      "production": 12,
+      "validation": 1,
+      "gap_ratio": 12.0,
+      "unvalidated": 11
+    },
+    {
+      "subdomain": "OUTPERFORMS",
+      "production": 11,
+      "validation": 1,
+      "gap_ratio": 11.0,
+      "unvalidated": 10
+    },
+    {
+      "subdomain": "CLASSIFIES",
+      "production": 8,
+      "validation": 0,
+      "gap_ratio": "inf",
+      "unvalidated": 8
+    },
+    {
+      "subdomain": "MATCHES_PERFORMANCE_OF",
+      "production": 6,
+      "validation": 4,
+      "gap_ratio": 1.5,
+      "unvalidated": 2
+    },
+    {
+      "subdomain": "ENABLES",
+      "production": 5,
+      "validation": 1,
+      "gap_ratio": 5.0,
+      "unvalidated": 4
+    },
+    {
+      "subdomain": "PREDICTS",
+      "production": 5,
+      "validation": 1,
+      "gap_ratio": 5.0,
+      "unvalidated": 4
+    },
+    {
+      "subdomain": "DIAGNOSES",
+      "production": 4,
+      "validation": 1,
+      "gap_ratio": 4.0,
+      "unvalidated": 3
+    }
+  ],
+  "sector_analysis": [
+    {
+      "sector": "radiology",
+      "claim_count": 32,
+      "avg_brandolini": 0.0119,
+      "max_brandolini": 0.1107,
+      "state_distribution": {
+        "tested": 29,
+        "confirmed": 3
+      },
+      "pct_validated": 9.4
+    },
+    {
+      "sector": "general",
+      "claim_count": 12,
+      "avg_brandolini": 0.0294,
+      "max_brandolini": 0.2229,
+      "state_distribution": {
+        "tested": 8,
+        "qualified": 4
+      },
+      "pct_validated": 33.3
+    },
+    {
+      "sector": "ophthalmology",
+      "claim_count": 9,
+      "avg_brandolini": 0.0124,
+      "max_brandolini": 0.0317,
+      "state_distribution": {
+        "tested": 6,
+        "confirmed": 2,
+        "speculative": 1
+      },
+      "pct_validated": 22.2
+    },
+    {
+      "sector": "cardiology",
+      "claim_count": 4,
+      "avg_brandolini": 0.0269,
+      "max_brandolini": 0.0357,
+      "state_distribution": {
+        "tested": 4
+      },
+      "pct_validated": 0.0
+    },
+    {
+      "sector": "dermatology",
+      "claim_count": 4,
+      "avg_brandolini": 0.0114,
+      "max_brandolini": 0.0134,
+      "state_distribution": {
+        "tested": 4
+      },
+      "pct_validated": 0.0
+    },
+    {
+      "sector": "pathology",
+      "claim_count": 4,
+      "avg_brandolini": 0.0534,
+      "max_brandolini": 0.2014,
+      "state_distribution": {
+        "tested": 3,
+        "qualified": 1
+      },
+      "pct_validated": 25.0
+    },
+    {
+      "sector": "oncology",
+      "claim_count": 2,
+      "avg_brandolini": 0.0051,
+      "max_brandolini": 0.0061,
+      "state_distribution": {
+        "tested": 2
+      },
+      "pct_validated": 0.0
+    },
+    {
+      "sector": "genomics",
+      "claim_count": 1,
+      "avg_brandolini": 0.0031,
+      "max_brandolini": 0.0031,
+      "state_distribution": {
+        "tested": 1
+      },
+      "pct_validated": 0.0
+    }
+  ],
+  "capability_unlock_analysis": [
+    {
+      "cap_id": "cap-01",
+      "name": "AlexNet",
+      "available_date": "2012-09-01",
+      "cap_type": "model",
+      "claims_unlocked": 45,
+      "tested_within_1y": 0,
+      "tested_within_2y": 0,
+      "tested_within_5y": 0
+    },
+    {
+      "cap_id": "cap-02",
+      "name": "U-Net",
+      "available_date": "2015-05-01",
+      "cap_type": "method",
+      "claims_unlocked": 23,
+      "tested_within_1y": 0,
+      "tested_within_2y": 0,
+      "tested_within_5y": 10
+    },
+    {
+      "cap_id": "cap-05",
+      "name": "Transformer Architecture",
+      "available_date": "2017-06-12",
+      "cap_type": "method",
+      "claims_unlocked": 11,
+      "tested_within_1y": 0,
+      "tested_within_2y": 0,
+      "tested_within_5y": 4
+    },
+    {
+      "cap_id": "cap-04",
+      "name": "NIH ChestX-ray14",
+      "available_date": "2017-01-01",
+      "cap_type": "dataset",
+      "claims_unlocked": 6,
+      "tested_within_1y": 0,
+      "tested_within_2y": 2,
+      "tested_within_5y": 4
+    },
+    {
+      "cap_id": "cap-07",
+      "name": "IDx-DR FDA Clearance",
+      "available_date": "2018-04-01",
+      "cap_type": "regulatory",
+      "claims_unlocked": 3,
+      "tested_within_1y": 0,
+      "tested_within_2y": 0,
+      "tested_within_5y": 1
+    },
+    {
+      "cap_id": "cap-09",
+      "name": "CheXpert Dataset",
+      "available_date": "2019-01-21",
+      "cap_type": "dataset",
+      "claims_unlocked": 2,
+      "tested_within_1y": 0,
+      "tested_within_2y": 0,
+      "tested_within_5y": 2
+    },
+    {
+      "cap_id": "cap-15",
+      "name": "CheXzero",
+      "available_date": "2022-01-01",
+      "cap_type": "model",
+      "claims_unlocked": 2,
+      "tested_within_1y": 2,
+      "tested_within_2y": 2,
+      "tested_within_5y": 2
+    },
+    {
+      "cap_id": "cap-08",
+      "name": "BERT",
+      "available_date": "2018-10-01",
+      "cap_type": "model",
+      "claims_unlocked": 1,
+      "tested_within_1y": 0,
+      "tested_within_2y": 0,
+      "tested_within_5y": 0
+    },
+    {
+      "cap_id": "cap-11",
+      "name": "MIMIC-IV v0.3",
+      "available_date": "2020-01-01",
+      "cap_type": "dataset",
+      "claims_unlocked": 1,
+      "tested_within_1y": 1,
+      "tested_within_2y": 1,
+      "tested_within_5y": 1
+    },
+    {
+      "cap_id": "cap-18",
+      "name": "ChatGPT (GPT-3.5)",
+      "available_date": "2022-11-30",
+      "cap_type": "model",
+      "claims_unlocked": 1,
+      "tested_within_1y": 0,
+      "tested_within_2y": 0,
+      "tested_within_5y": 0
+    },
+    {
+      "cap_id": "cap-19",
+      "name": "GPT-4 (Multimodal)",
+      "available_date": "2023-03-14",
+      "cap_type": "model",
+      "claims_unlocked": 1,
+      "tested_within_1y": 0,
+      "tested_within_2y": 0,
+      "tested_within_5y": 0
+    },
+    {
+      "cap_id": "cap-21",
+      "name": "BiomedCLIP (PMC-15M)",
+      "available_date": "2023-03-01",
+      "cap_type": "model",
+      "claims_unlocked": 1,
+      "tested_within_1y": 0,
+      "tested_within_2y": 0,
+      "tested_within_5y": 0
+    }
+  ],
+  "lifecycle_completeness": {
+    "total_claims": 68,
+    "reached_testable": 68,
+    "reached_tested": 67,
+    "reached_terminal": 10,
+    "full_lifecycle": 10,
+    "pct_testable": 100.0,
+    "pct_tested": 98.5,
+    "pct_terminal": 14.7,
+    "pct_full_lifecycle": 14.7
+  }
+}
