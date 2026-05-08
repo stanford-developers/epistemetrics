@@ -583,7 +583,7 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
         )}
 
         {/* Legend */}
-        <div className="absolute top-4 right-4 z-20 flex flex-col gap-1 rounded-lg bg-gray-900/80 border border-gray-800 px-3 py-2.5 backdrop-blur-sm">
+        <div className="absolute top-4 right-4 z-20 flex flex-col gap-1 rounded-lg bg-gray-900/80 border border-gray-800 px-3.5 py-2.5 backdrop-blur-sm min-w-[180px]">
           <span className="text-[10px] uppercase tracking-wider text-gray-500 mb-1">
             Epistemic States
           </span>
@@ -606,26 +606,36 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
             Inner arc = state breakdown
           </div>
           {(() => {
-            const activeSectors = [...new Set(
-              data.claims
-                .filter((c) => c.landmark_year === year)
-                .map((c) => c.sector),
-            )];
-            if (activeSectors.length === 0) return null;
+            const activeClaims = data.claims.filter(
+              (c) => c.landmark_year === year,
+            );
+            if (activeClaims.length === 0) return null;
             return (
               <>
                 <div className="border-t border-gray-700 my-1" />
-                <div className="flex items-center gap-2 text-xs">
-                  <div className="flex -space-x-1 flex-shrink-0">
-                    {activeSectors.map((sec) => (
-                      <span
-                        key={sec}
-                        className="w-2.5 h-2.5 rounded-full animate-pulse ring-1 ring-gray-900"
-                        style={{ backgroundColor: SECTOR_COLORS[sec] ?? "#6b7280" }}
-                      />
-                    ))}
+                <div className="group relative">
+                  <span className="text-[10px] uppercase tracking-wider text-gray-500 mb-1 inline-flex items-center gap-1 cursor-help">
+                    Landmark trials in {year}
+                    <svg viewBox="0 0 16 16" fill="currentColor" className="w-2.5 h-2.5 text-gray-600">
+                      <path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 2.5a1 1 0 110 2 1 1 0 010-2zM6.5 7h1.25v4.5h1.25v1H6.5V12h1.25V8H6.5V7z"/>
+                    </svg>
+                  </span>
+                  <div className="hidden group-hover:block absolute bottom-full right-0 mb-1 w-52 rounded-md bg-gray-800 border border-gray-700 px-2.5 py-2 text-[10px] text-gray-300 leading-relaxed shadow-lg z-40">
+                    A landmark trial is a major RCT that resolved (confirmed, refuted, or qualified) a long-held medical claim. The pulsing glow marks the year the trial was published.
                   </div>
-                  <span className="text-gray-300">Landmark trial this year</span>
+                </div>
+                <div className="flex flex-col gap-1.5 mt-1">
+                  {activeClaims.map((c) => (
+                    <div key={c.id} className="flex items-center gap-2">
+                      <span
+                        className="w-2.5 h-2.5 rounded-full flex-shrink-0 animate-pulse"
+                        style={{ backgroundColor: SECTOR_COLORS[c.sector] ?? "#6b7280" }}
+                      />
+                      <span className="text-[10px] text-gray-300 truncate max-w-[160px]" title={c.landmark_trial ?? undefined}>
+                        {c.landmark_trial ?? c.subject}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </>
             );
