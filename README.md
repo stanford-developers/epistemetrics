@@ -14,6 +14,31 @@ Nicholas Rescher coined the term "epistemetrics" in 2006 (Cambridge University P
 
 Existing tools occupy adjacent spaces: CiteSpace and VOSviewer do citation analysis and co-citation clustering; SciFact (Allen AI) verifies individual claims against abstracts; BEL (Biological Expression Language) captures contradictory biological findings. But none track *when* a claim became testable or measure the gap between claim adoption and validation.
 
+## Theoretical Foundations
+
+### Logically Vacuous vs. Empirically Vacuous
+
+In classical logic, a vacuous truth is a universal statement that is trivially true because its antecedent class is empty: "All unicorns can fly" is true because there are no unicorns. Standard logic treats this as a single category and doesn't ask *why* the class is empty.
+
+But in biomedical ontology, the reason matters. Consider: "All patients who regenerate a lost limb regain full function." The antecedent class is empty today, but it's empty for *contingent* reasons (we haven't developed limb regeneration yet), not *necessary* ones (there's no logical contradiction in the concept). Modal logic provides the vocabulary: an antecedent that is empty in all possible worlds is **necessarily vacuous** (like "all married bachelors"), while one that is empty only in the actual world is **contingently vacuous**.
+
+We propose a further distinction:
+
+- **Logically vacuous**: the antecedent is empty by definition or logical contradiction. These are filtered out (e.g., "vitamin C cures all disease" where the mechanism is unfalsifiable by construction).
+- **Empirically vacuous**: the antecedent is empty because the required technology, methodology, or infrastructure doesn't yet exist. These are the interesting cases, because they have a *shelf life* that depends on capability development.
+
+This distinction does not appear to be established in the formal logic or ontology literature. Strawson's presupposition failure (1950) is the closest philosophical precedent: he argued that statements whose presuppositions aren't met don't have a truth value at all, rather than being trivially true. But Strawson was addressing definite descriptions, not universals over contingently empty classes, and didn't consider the temporal dimension of when presuppositions might become satisfiable.
+
+The temporal epistemic graph operationalizes this: by cross-referencing claims against a capabilities timeline, it detects the moment an empirically vacuous claim stops being vacuous and becomes testable. This is the "feasibility transition" at the core of the lifecycle model.
+
+### The Missing Epistemic Layer in Ontologies
+
+OWL's open-world assumption means the absence of a contradicting axiom doesn't confirm a claim. But in practice, clinical knowledge gets encoded into guideline-derived CDS rules and order sets, where treatment assumptions persist as operational ground truth until someone manually revises them. The ontology layer itself (SNOMED CT, ICD) mostly encodes taxonomy and structure, not treatment efficacy.
+
+Evidence grading standards like GRADE exist in the guideline world (with a [formal GRADE Ontology proposed in 2025](https://www.sciencedirect.com/science/article/pii/S0895435625002549)), but there is no standard bridge connecting the strength of evidence behind a clinical claim to the systems that operationalize it. OWL annotation properties can carry arbitrary metadata, but reasoners ignore them. The confidence that produced a clinical axiom is invisible downstream.
+
+This project explores whether a separate epistemic layer, tracking *when* claims became testable, *what evidence* supports them, and *how widely they spread* relative to their evidence grade, can fill this gap.
+
 ## Epistemic Lifecycle Model
 
 Every claim is tracked through 8 states:
@@ -259,7 +284,12 @@ Clinical predicates used to structure claims:
 
 ## References
 
+### Theoretical
 - Rescher, N. (2006). *Epistemetrics*. Cambridge University Press.
+- Strawson, P.F. (1950). On Referring. *Mind*, 59(235), 320-344. [doi:10.1093/mind/LIX.235.320](https://doi.org/10.1093/mind/LIX.235.320)
+- GRADE Working Group (2025). Rationale and process for creating a GRADE Ontology. *Journal of Clinical Epidemiology*. [doi:10.1016/j.jclinepi.2025.111712](https://www.sciencedirect.com/science/article/pii/S0895435625002549)
+
+### Clinical
 - Prasad, V. et al. (2013). A Decade of Reversal: An Analysis of 146 Contradicted Medical Practices. *Mayo Clinic Proceedings*. [doi:10.1016/j.mayocp.2013.05.012](https://doi.org/10.1016/j.mayocp.2013.05.012)
 - CAST Investigators (1989). Preliminary Report: Effect of Encainide and Flecainide on Mortality in a Randomized Trial of Arrhythmia Suppression after Myocardial Infarction. *NEJM*. [doi:10.1056/NEJM198908103210629](https://www.nejm.org/doi/abs/10.1056/NEJM198908103210629)
 - Finfer, S. et al. (2009). Intensive versus Conventional Glucose Control in Critically Ill Patients (NICE-SUGAR). *NEJM*. [doi:10.1056/NEJMoa0810625](https://www.nejm.org/doi/full/10.1056/NEJMoa0810625)
