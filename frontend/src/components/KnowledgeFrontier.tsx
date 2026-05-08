@@ -623,19 +623,23 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
                   <div className="hidden group-hover:block absolute bottom-full right-0 mb-1 w-52 rounded-md bg-gray-800 border border-gray-700 px-2.5 py-2 text-[10px] text-gray-300 leading-relaxed shadow-lg z-40">
                     A landmark trial is a major RCT that resolved (confirmed, refuted, or qualified) a long-held medical claim. The pulsing glow marks the year the trial was published.
                   </div>
-                </div>
-                <div className="flex flex-col gap-1.5 mt-1">
-                  {activeClaims.map((c) => (
-                    <div key={c.id} className="flex items-center gap-2">
-                      <span
-                        className="w-2.5 h-2.5 rounded-full flex-shrink-0 animate-pulse"
-                        style={{ backgroundColor: SECTOR_COLORS[c.sector] ?? "#6b7280" }}
-                      />
-                      <span className="text-[10px] text-gray-300 truncate max-w-[160px]" title={c.landmark_trial ?? undefined}>
-                        {c.landmark_trial ?? c.subject}
-                      </span>
-                    </div>
-                  ))}
+                  <div className="flex flex-col gap-1.5 mt-1">
+                    {activeClaims.map((c) => (
+                      <button
+                        key={c.id}
+                        onClick={() => onSelectSector?.(c.sector, year)}
+                        className="flex items-center gap-2 hover:bg-gray-800/60 rounded px-1 -mx-1 py-0.5 transition-colors text-left"
+                      >
+                        <span
+                          className="w-2.5 h-2.5 rounded-full flex-shrink-0 animate-pulse"
+                          style={{ backgroundColor: SECTOR_COLORS[c.sector] ?? "#6b7280" }}
+                        />
+                        <span className="text-[10px] text-gray-300 truncate max-w-[160px]" title={c.landmark_trial ?? undefined}>
+                          {c.landmark_trial ?? c.subject}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </>
             );
