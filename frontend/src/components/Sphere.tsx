@@ -29,6 +29,7 @@ import type { OrbitControls as OrbitControlsType } from "three/examples/jsm/cont
 
 interface SphereProps {
   onSelectSector?: (sector: string, year: number) => void;
+  selectedSector?: string | null;
 }
 
 interface TooltipState {
@@ -49,11 +50,13 @@ function SphereCanvas({
   year,
   onSelectSector,
   onHover,
+  selectedSector,
 }: {
   data: SphereResponse;
   year: number;
   onSelectSector?: (sector: string, year: number) => void;
   onHover: (tooltip: TooltipState | null) => void;
+  selectedSector?: string | null;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -396,6 +399,75 @@ function SphereCanvas({
   }, [year, data, cumulativeForSector]);
 
   // -----------------------------------------------------------------------
+  // Camera zoom: when selectedSector changes, animate camera toward that
+  // sector's centroid on the sphere surface, or reset to default view.
+  // -----------------------------------------------------------------------
+  const zoomRafRef = useRef<number>(0);
+
+  useEffect(() => {
+    const s = stateRef.current;
+    if (!s) return;
+
+    const THREE = require("three") as typeof import("three");
+    const DEFAULT_POS = new THREE.Vector3(0, 0, 3.5);
+    const DEFAULT_TARGET = new THREE.Vector3(0, 0, 0);
+
+    let targetCamPos: InstanceType<typeof THREE.Vector3>;
+    let targetCamTarget: InstanceType<typeof THREE.Vector3>;
+
+    if (selectedSector) {
+      // Compute centroid of the sector's vertices (on the displaced surface).
+      const posAttr = s.geometry.getAttribute("position");
+      const posArray = posAttr.array as Float32Array;
+      const centroid = new THREE.Vector3(0, 0, 0);
+      let count = 0;
+      for (let i = 0; i < s.vertexSectors.length; i++) {
+        if (s.vertexSectors[i] === selectedSector) {
+          centroid.x += posArray[i * 3];
+          centroid.y += posArray[i * 3 + 1];
+          centroid.z += posArray[i * 3 + 2];
+          count++;
+        }
+      }
+      if (count > 0) {
+        centroid.divideScalar(count);
+      }
+      // Camera looks at centroid from 2.2 units along the centroid direction.
+      const dir = centroid.clone().normalize();
+      targetCamPos = dir.clone().multiplyScalar(2.2);
+      targetCamTarget = centroid;
+    } else {
+      targetCamPos = DEFAULT_POS;
+      targetCamTarget = DEFAULT_TARGET;
+    }
+
+    const startPos = s.camera.position.clone();
+    const startTarget = s.controls.target.clone();
+    const duration = 600;
+    const start = performance.now();
+
+    const zoomTick = () => {
+      if (s.disposed) return;
+      const t = Math.min((performance.now() - start) / duration, 1);
+      const eased = t * t * (3 - 2 * t);
+
+      s.camera.position.lerpVectors(startPos, targetCamPos, eased);
+      s.controls.target.lerpVectors(startTarget, targetCamTarget, eased);
+      s.controls.update();
+
+      if (t < 1) {
+        zoomRafRef.current = requestAnimationFrame(zoomTick);
+      }
+    };
+    zoomRafRef.current = requestAnimationFrame(zoomTick);
+
+    return () => {
+      if (zoomRafRef.current) cancelAnimationFrame(zoomRafRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedSector]);
+
+  // -----------------------------------------------------------------------
   // Mouse events: hover (raycaster) and click.
   // -----------------------------------------------------------------------
   const handlePointerMove = useCallback(
@@ -494,7 +566,7 @@ const DynamicSphereCanvas = dynamic(
 // Public component
 // ---------------------------------------------------------------------------
 
-export default function Sphere({ onSelectSector }: SphereProps) {
+export default function Sphere({ onSelectSector, selectedSector }: SphereProps) {
   const [data, setData] = useState<SphereResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [year, setYear] = useState(MAX_YEAR);
@@ -591,6 +663,7 @@ export default function Sphere({ onSelectSector }: SphereProps) {
           year={year}
           onSelectSector={onSelectSector}
           onHover={handleTooltip}
+          selectedSector={selectedSector}
         />
 
         {/* Tooltip */}
