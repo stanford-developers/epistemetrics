@@ -605,6 +605,15 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
             Red shift = Brandolini risk<br />
             Inner arc = state breakdown
           </div>
+          {data.claims.some((c) => c.landmark_year === year) && (
+            <>
+              <div className="border-t border-gray-700 my-1" />
+              <div className="flex items-center gap-2 text-xs">
+                <span className="w-2.5 h-2.5 rounded-full flex-shrink-0 bg-blue-400 animate-pulse" />
+                <span className="text-gray-300">Landmark trial this year</span>
+              </div>
+            </>
+          )}
         </div>
       </div>
 
