@@ -137,6 +137,11 @@ class ClaimDetail(BaseModel):
     sample_size: Optional[int] = None
     source_sentence: Optional[str] = None
     created_at: Optional[str] = None
+    domain: Optional[str] = None
+    landmark_trial: Optional[str] = None
+    landmark_year: Optional[int] = None
+    acceptance_period: Optional[str] = None
+    reversal_summary: Optional[str] = None
     evidence: list[EvidenceOut] = Field(default_factory=list)
     papers: list[PaperOut] = Field(default_factory=list)
     capabilities: list[CapabilityOut] = Field(default_factory=list)
@@ -199,6 +204,10 @@ class SphereClaimEntry(BaseModel):
     brandolini_score: Optional[float] = None
     testability_date: Optional[str] = None
     sector: str
+    source_sentence: Optional[str] = None
+    reversal_summary: Optional[str] = None
+    landmark_trial: Optional[str] = None
+    landmark_year: Optional[int] = None
 
 
 class SectorYearAggregate(BaseModel):
@@ -421,6 +430,11 @@ async def get_claim(claim_id: str):
             sample_size=c.get("sample_size"),
             source_sentence=c.get("source_sentence"),
             created_at=c.get("created_at"),
+            domain=c.get("domain"),
+            landmark_trial=c.get("landmark_trial"),
+            landmark_year=c.get("landmark_year"),
+            acceptance_period=c.get("acceptance_period"),
+            reversal_summary=c.get("reversal_summary"),
             evidence=evidence,
             papers=papers,
             capabilities=capabilities,
@@ -609,7 +623,10 @@ async def sphere_data():
                    c.testability_date AS testability_date,
                    c.state_history AS state_history,
                    c.domain AS domain,
-                   c.landmark_year AS landmark_year
+                   c.landmark_year AS landmark_year,
+                   c.source_sentence AS source_sentence,
+                   c.reversal_summary AS reversal_summary,
+                   c.landmark_trial AS landmark_trial
         """)
 
         claims: list[SphereClaimEntry] = []
@@ -630,6 +647,10 @@ async def sphere_data():
                 brandolini_score=r["brandolini_score"],
                 testability_date=r["testability_date"],
                 sector=sector,
+                source_sentence=r.get("source_sentence"),
+                reversal_summary=r.get("reversal_summary"),
+                landmark_trial=r.get("landmark_trial"),
+                landmark_year=r.get("landmark_year"),
             ))
 
             # Use landmark_year for aggregation (when the claim was actually

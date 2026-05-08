@@ -68,6 +68,11 @@ export interface ClaimDetail {
   sample_size: number | null;
   source_sentence: string | null;
   created_at: string | null;
+  domain: string | null;
+  landmark_trial: string | null;
+  landmark_year: number | null;
+  acceptance_period: string | null;
+  reversal_summary: string | null;
   evidence: EvidenceRecord[];
   papers: PaperRecord[];
   capabilities: CapabilityRecord[];
@@ -130,6 +135,10 @@ export interface SphereClaimEntry {
   brandolini_score: number | null;
   testability_date: string | null;
   sector: string;
+  source_sentence: string | null;
+  reversal_summary: string | null;
+  landmark_trial: string | null;
+  landmark_year: number | null;
 }
 
 export interface SectorYearAggregate {

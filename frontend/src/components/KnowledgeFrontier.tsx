@@ -71,7 +71,9 @@ function lerpColor(a: string, b: string, t: number): string {
 
 export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pulseCanvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const pulseRafRef = useRef<number>(0);
   const [data, setData] = useState<SphereResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [year, setYear] = useState(MAX_YEAR);
@@ -298,6 +300,114 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
   }, [data, year, sectors, selectedSector]);
 
   // -----------------------------------------------------------------------
+  // Pulse animation: glowing arcs for claims tested at the current year.
+  // -----------------------------------------------------------------------
+  useEffect(() => {
+    if (!data || !pulseCanvasRef.current || !containerRef.current) return;
+
+    const canvas = pulseCanvasRef.current;
+    const container = containerRef.current;
+    const dpr = Math.min(window.devicePixelRatio, 2);
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+
+    // Find sectors with claims at the current year (landmark_year match).
+    const pulseSectors = new Map<string, { outerR: number; startAngle: number; endAngle: number; color: string }>();
+    const sectorCount = sectors.length;
+    const wedgeAngle = (Math.PI * 2) / sectorCount;
+    const cx = w / 2;
+    const cy = h / 2;
+    const maxRadius = Math.min(cx, cy) - 40;
+    const innerRadius = maxRadius * 0.15;
+    const yearRange = MAX_YEAR - MIN_YEAR;
+
+    // Check which claims have landmark_year === current year.
+    const activeClaims = data.claims.filter(
+      (c) => c.landmark_year != null && c.landmark_year === year,
+    );
+    if (activeClaims.length === 0) {
+      // Clear pulse canvas.
+      const ctx = canvas.getContext("2d");
+      if (ctx) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); }
+      return;
+    }
+
+    // Compute outer radius for each active sector.
+    const activeSectorNames = new Set(activeClaims.map((c) => c.sector));
+    let maxClaims = 1;
+    for (const sec of sectors) {
+      const cum = cumulativeSector(data.sector_year_aggregates, sec, year);
+      if (cum.count > maxClaims) maxClaims = cum.count;
+    }
+
+    for (let i = 0; i < sectorCount; i++) {
+      const sec = sectors[i];
+      if (!activeSectorNames.has(sec)) continue;
+      const startAngle = i * wedgeAngle - Math.PI / 2;
+      const endAngle = startAngle + wedgeAngle;
+      const cum = cumulativeSector(data.sector_year_aggregates, sec, year);
+      const yearT = Math.max(0, Math.min(1, (year - MIN_YEAR) / yearRange));
+      const baseR = innerRadius + (maxRadius - innerRadius) * yearT * 0.6;
+      const bumpR = cum.count > 0
+        ? (maxRadius - innerRadius) * 0.35 * (cum.count / maxClaims)
+        : 0;
+      const outerR = Math.min(baseR + bumpR, maxRadius);
+      const color = SECTOR_COLORS[sec] ?? "#6b7280";
+      pulseSectors.set(sec, { outerR, startAngle, endAngle, color });
+    }
+
+    if (pulseSectors.size === 0) return;
+
+    let disposed = false;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const animate = () => {
+      if (disposed) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      const t = (Math.sin(performance.now() / 400) + 1) / 2; // 0..1 oscillation
+      const alpha = 0.15 + t * 0.45; // pulse between 0.15 and 0.6
+
+      for (const [, info] of pulseSectors) {
+        // Outer glow arc.
+        ctx.beginPath();
+        ctx.arc(cx, cy, info.outerR + 2, info.startAngle, info.endAngle);
+        ctx.strokeStyle = info.color;
+        ctx.lineWidth = 4 + t * 4;
+        ctx.globalAlpha = alpha;
+        ctx.shadowColor = info.color;
+        ctx.shadowBlur = 12 + t * 12;
+        ctx.stroke();
+
+        // Inner bright edge.
+        ctx.beginPath();
+        ctx.arc(cx, cy, info.outerR, info.startAngle, info.endAngle);
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = alpha * 0.7;
+        ctx.shadowBlur = 0;
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1.0;
+      ctx.shadowBlur = 0;
+
+      pulseRafRef.current = requestAnimationFrame(animate);
+    };
+    pulseRafRef.current = requestAnimationFrame(animate);
+
+    return () => {
+      disposed = true;
+      if (pulseRafRef.current) cancelAnimationFrame(pulseRafRef.current);
+    };
+  }, [data, year, sectors]);
+
+  // -----------------------------------------------------------------------
   // Resize
   // -----------------------------------------------------------------------
   useEffect(() => {
@@ -427,6 +537,10 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
           onPointerMove={handleMove}
           onPointerLeave={() => setTooltip(null)}
           style={{ cursor: "pointer" }}
+        />
+        <canvas
+          ref={pulseCanvasRef}
+          className="absolute inset-0 pointer-events-none"
         />
 
         {/* Tooltip */}
