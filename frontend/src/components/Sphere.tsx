@@ -312,7 +312,9 @@ function SphereCanvas({
     >();
     for (const sec of sectors) {
       const cum = cumulativeForSector(sec, year);
-      const displacement = cum.totalClaims * 0.02 * (1 + cum.avgBrandolini);
+      // Scale displacement so max sector (~9 claims) produces a visible bump.
+      // 9 * 0.08 = 0.72 base displacement, + up to 0.3x more from Brandolini.
+      const displacement = cum.totalClaims * 0.08 * (1 + cum.avgBrandolini * 1.5);
       sectorData.set(sec, {
         displacement,
         avgBrandolini: cum.avgBrandolini,
@@ -346,7 +348,10 @@ function SphereCanvas({
       const hex = SECTOR_COLORS[sector] ?? "#6b7280";
       const baseColor = new THREE.Color(hex);
       const riskColor = new THREE.Color("#ff2222");
-      const riskT = Math.min(sd.avgBrandolini / 10, 1); // normalise 0..10 -> 0..1
+      // Clinical Brandolini scores range 0-0.22. Normalize so 0.15+ is
+      // visibly red. (Previous AI dataset had scores up to 0.22 but used /10
+      // which produced no visible shift.)
+      const riskT = Math.min(sd.avgBrandolini / 0.15, 1);
       baseColor.lerp(riskColor, riskT * 0.5);
 
       colors[i * 3] = baseColor.r;
@@ -467,7 +472,7 @@ function SphereCanvas({
   return (
     <div
       ref={containerRef}
-      className="w-full h-full"
+      className="absolute inset-0"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       onClick={handleClick}
@@ -580,7 +585,7 @@ export default function Sphere({ onSelectSector }: SphereProps) {
   return (
     <div className="relative flex flex-col w-full h-full min-h-[500px] bg-[#0a0a0f] select-none">
       {/* 3D Canvas */}
-      <div className="flex-1 relative">
+      <div className="flex-1 relative overflow-hidden">
         <DynamicSphereCanvas
           data={data}
           year={year}

@@ -608,7 +608,8 @@ async def sphere_data():
                    c.brandolini_score AS brandolini_score,
                    c.testability_date AS testability_date,
                    c.state_history AS state_history,
-                   c.domain AS domain
+                   c.domain AS domain,
+                   c.landmark_year AS landmark_year
         """)
 
         claims: list[SphereClaimEntry] = []
@@ -631,8 +632,13 @@ async def sphere_data():
                 sector=sector,
             ))
 
-            # Determine year from testability_date or state_history
-            year = _year_from_date_str(r["testability_date"])
+            # Use landmark_year for aggregation (when the claim was actually
+            # tested), falling back to testability_date year.  This spreads
+            # claims across the full 1962-2020 range instead of clustering
+            # them all at the capability-emergence date.
+            year = r.get("landmark_year")
+            if not year:
+                year = _year_from_date_str(r["testability_date"])
             if not year:
                 transitions = _parse_state_history(r["state_history"])
                 if transitions:
