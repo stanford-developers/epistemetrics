@@ -138,7 +138,7 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
 
     const cx = w / 2;
     const cy = h / 2;
-    const maxRadius = Math.min(cx, cy) - 40;
+    const maxRadius = Math.min(cx, cy) - 70;
     const innerRadius = maxRadius * 0.15; // small hole in center
     const sectorCount = sectors.length;
     const wedgeAngle = (Math.PI * 2) / sectorCount;
@@ -321,7 +321,7 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
     const wedgeAngle = (Math.PI * 2) / sectorCount;
     const cx = w / 2;
     const cy = h / 2;
-    const maxRadius = Math.min(cx, cy) - 40;
+    const maxRadius = Math.min(cx, cy) - 70;
     const innerRadius = maxRadius * 0.15;
     const yearRange = MAX_YEAR - MIN_YEAR;
 
@@ -439,7 +439,7 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
       const dx = x - cx;
       const dy = y - cy;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      const maxRadius = Math.min(cx, cy) - 40;
+      const maxRadius = Math.min(cx, cy) - 70;
       const innerRadius = maxRadius * 0.15;
 
       if (dist < innerRadius || dist > maxRadius + 30) return;
@@ -475,7 +475,7 @@ export default function KnowledgeFrontier({ onSelectSector, selectedSector }: Pr
       const dx = x - cx;
       const dy = y - cy;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      const maxRadius = Math.min(cx, cy) - 40;
+      const maxRadius = Math.min(cx, cy) - 70;
       const innerRadius = maxRadius * 0.15;
 
       if (dist < innerRadius || dist > maxRadius + 30) {
