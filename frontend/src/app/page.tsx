@@ -1,19 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
 import Nav from "@/components/Nav";
 import ClaimDetailPanel from "@/components/ClaimDetailPanel";
 import SectorPanel from "@/components/SectorPanel";
+import KnowledgeFrontier from "@/components/KnowledgeFrontier";
 import { api } from "@/lib/api";
 import type { SphereClaimEntry } from "@/lib/types";
 
-const Sphere = dynamic(() => import("@/components/Sphere"), { ssr: false }) as React.ComponentType<{
-  onSelectSector?: (sector: string, year: number) => void;
-  selectedSector?: string | null;
-}>;
-
-export default function SpherePage() {
+export default function FrontierPage() {
   const [selectedClaim, setSelectedClaim] = useState<string | null>(null);
   const [selectedSector, setSelectedSector] = useState<string | null>(null);
   const [sectorYear, setSectorYear] = useState(2026);
@@ -31,13 +26,12 @@ export default function SpherePage() {
         className="flex flex-col"
         style={{ height: "calc(100vh - 56px)" }}
       >
-        {/* Sphere: takes remaining space */}
+        {/* Knowledge Frontier polar chart */}
         <div className={`relative ${selectedSector ? "flex-1 min-h-0" : "flex-1"}`}>
-          <Sphere
+          <KnowledgeFrontier
             selectedSector={selectedSector}
             onSelectSector={(sector: string, year: number) => {
               if (selectedSector === sector) {
-                // Clicking same sector again deselects.
                 setSelectedSector(null);
               } else {
                 setSelectedSector(sector);
@@ -47,7 +41,7 @@ export default function SpherePage() {
           />
         </div>
 
-        {/* Sector detail panel: slides up from bottom */}
+        {/* Sector detail panel */}
         {selectedSector && (
           <div className="h-[280px] flex-shrink-0">
             <SectorPanel
@@ -60,7 +54,7 @@ export default function SpherePage() {
           </div>
         )}
 
-        {/* Claim detail slide-out (right panel) */}
+        {/* Claim detail slide-out */}
         <ClaimDetailPanel
           claimId={selectedClaim}
           onClose={() => setSelectedClaim(null)}

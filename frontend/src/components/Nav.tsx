@@ -5,7 +5,7 @@ import Link from "next/link";
 import clsx from "clsx";
 
 const TABS = [
-  { href: "/", label: "Sphere" },
+  { href: "/", label: "Frontier" },
   { href: "/timeline", label: "Timeline" },
   { href: "/triage", label: "Triage" },
   { href: "/graph", label: "Graph" },
