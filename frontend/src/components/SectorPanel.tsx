@@ -137,7 +137,7 @@ export default function SectorPanel({
   const sectorColor = SECTOR_COLORS[sector] ?? "#6b7280";
 
   return (
-    <div className="h-full flex flex-col bg-gray-950/95 border-t border-gray-800 backdrop-blur-sm">
+    <div className="h-full flex flex-col bg-gray-950/95 backdrop-blur-sm">
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-3 border-b border-gray-800/50">
         <div className="flex items-center gap-3">
