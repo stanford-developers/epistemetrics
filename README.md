@@ -253,4 +253,4 @@ Since SemMedDB's predicates don't cover AI-specific claims (and SemMedDB was dep
 
 ## License
 
-MIT
+Apache 2.0
