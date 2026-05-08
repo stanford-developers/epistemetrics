@@ -51,7 +51,7 @@ export default function FrontierPage() {
         </div>
 
         {/* Right column: legend or sector panel */}
-        <div className="w-[380px] flex-shrink-0 border-l border-gray-800 min-h-0">
+        <div className="w-[480px] flex-shrink-0 border-l border-gray-800 min-h-0">
           {selectedSector ? (
             <SectorPanel
               sector={selectedSector}
