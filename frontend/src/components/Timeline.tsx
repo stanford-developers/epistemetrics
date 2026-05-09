@@ -147,7 +147,7 @@ export default function Timeline({ onSelectClaim }: Props) {
         {(["confirmed", "qualified", "refuted"] as const).map((s) => (
           <div key={s} className="flex items-center gap-1.5">
             <span
-              className="w-2.5 h-2.5 rounded-sm border-2 animate-pulse"
+              className="w-2.5 h-2.5 rounded-sm border-2"
               style={{
                 borderColor: TERMINAL_OUTLINE[s],
                 backgroundColor: "transparent",
@@ -272,7 +272,7 @@ export default function Timeline({ onSelectClaim }: Props) {
                               return (
                                 <div
                                   key={idx}
-                                  className={`absolute top-0.5 h-4 rounded-sm ${isTerminal ? "animate-pulse" : ""}`}
+                                  className="absolute top-0.5 h-4 rounded-sm"
                                   style={{
                                     left: `${left}%`,
                                     width: `${Math.max(width, 0.3)}%`,
@@ -310,13 +310,6 @@ export default function Timeline({ onSelectClaim }: Props) {
         })}
       </div>
 
-      {/* Pulse animation keyframes */}
-      <style jsx>{`
-        @keyframes outline-pulse {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.5; }
-        }
-      `}</style>
     </div>
   );
 }
@@ -330,7 +323,7 @@ function TerminalBadge({ state }: { state: string }) {
   if (isTerminal) {
     return (
       <span
-        className="inline-block px-1.5 py-px rounded text-[9px] font-medium animate-pulse"
+        className="inline-block px-1.5 py-px rounded text-[9px] font-medium"
         style={{
           border: `1.5px solid ${outlineColor}`,
           color: outlineColor,
@@ -382,7 +375,7 @@ function AggregateBar({
           return (
             <div
               key={seg.state}
-              className={`absolute top-0.5 h-4 ${isTerminal ? "animate-pulse" : ""}`}
+              className="absolute top-0.5 h-4"
               style={{
                 left: `${segLeft}%`,
                 width: `${Math.max(segWidth, 0.3)}%`,
