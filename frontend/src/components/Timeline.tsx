@@ -1,456 +1,334 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import * as d3 from "d3";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "@/lib/api";
-import { STATE_COLORS, STATE_LABELS, MIN_YEAR, MAX_YEAR } from "@/lib/constants";
+import { STATE_COLORS, STATE_LABELS, SECTOR_COLORS, MIN_YEAR, MAX_YEAR } from "@/lib/constants";
 import type { TimelineResponse, TimelineClaimEntry } from "@/lib/types";
-
-/* ------------------------------------------------------------------ */
-/*  Props                                                              */
-/* ------------------------------------------------------------------ */
+import { ChevronDown, ChevronRight } from "lucide-react";
 
 interface Props {
   onSelectClaim: (claimId: string) => void;
 }
 
-/* ------------------------------------------------------------------ */
-/*  Layout constants                                                   */
-/* ------------------------------------------------------------------ */
-
-const MARGIN = { top: 80, right: 30, bottom: 40, left: 200 };
-const ROW_HEIGHT = 40;
-const BAR_HEIGHT = 22;
-const MIN_SVG_HEIGHT = 600;
-
-/* ------------------------------------------------------------------ */
-/*  Helpers                                                            */
-/* ------------------------------------------------------------------ */
-
-/** Parse "YYYY-MM-DD" (or just "YYYY") into a Date. */
-function toDate(s: string): Date {
-  if (s.length === 4) return new Date(Number(s), 0, 1);
-  return new Date(s);
+/** Parse "YYYY-MM-DD" or "YYYY" to year number. */
+function toYear(s: string): number {
+  return parseInt(s.slice(0, 4), 10);
 }
 
-/** Truncate text to `maxLen` characters, adding ellipsis. */
-function truncate(text: string, maxLen: number): string {
-  return text.length > maxLen ? text.slice(0, maxLen - 1) + "\u2026" : text;
+/** Get the earliest state_history year for a claim. */
+function claimStartYear(c: TimelineClaimEntry): number {
+  if (c.state_history.length === 0) return MIN_YEAR;
+  const years = c.state_history.map((t) => toYear(t.date));
+  return Math.min(...years);
 }
 
-/**
- * Build an ordered list of segments for a claim.
- * Each segment covers [startDate, endDate) in a given epistemic state.
- */
-function buildSegments(
-  entry: TimelineClaimEntry,
-  domainEnd: Date,
-): { state: string; start: Date; end: Date }[] {
-  const history = [...entry.state_history].sort(
-    (a, b) => toDate(a.date).getTime() - toDate(b.date).getTime(),
-  );
+/** Get the final state color for a claim's current epistemic state. */
+function finalStateColor(c: TimelineClaimEntry): string {
+  return STATE_COLORS[c.epistemic_state] ?? "#6b7280";
+}
 
-  if (history.length === 0) return [];
-
-  const segments: { state: string; start: Date; end: Date }[] = [];
-
-  for (let i = 0; i < history.length; i++) {
-    const t = history[i];
-    const start = toDate(t.date);
-    const end = i < history.length - 1 ? toDate(history[i + 1].date) : domainEnd;
-    segments.push({ state: t.to_state, start, end });
+/** Group claims by domain. */
+function groupByDomain(claims: TimelineClaimEntry[]): Map<string, TimelineClaimEntry[]> {
+  const map = new Map<string, TimelineClaimEntry[]>();
+  for (const c of claims) {
+    const domain = c.domain ?? "general";
+    if (!map.has(domain)) map.set(domain, []);
+    map.get(domain)!.push(c);
   }
-
-  return segments;
+  // Sort claims within each domain by start year
+  for (const [, arr] of map) {
+    arr.sort((a, b) => claimStartYear(a) - claimStartYear(b));
+  }
+  return map;
 }
 
-/* ------------------------------------------------------------------ */
-/*  Component                                                          */
-/* ------------------------------------------------------------------ */
+const YEAR_RANGE = MAX_YEAR - MIN_YEAR;
 
 export default function Timeline({ onSelectClaim }: Props) {
-  const svgRef = useRef<SVGSVGElement | null>(null);
-  const tooltipRef = useRef<HTMLDivElement | null>(null);
-  const containerRef = useRef<HTMLDivElement | null>(null);
   const [data, setData] = useState<TimelineResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  /* ---- Fetch data ------------------------------------------------ */
+  const [expandedDomains, setExpandedDomains] = useState<Set<string>>(new Set());
+  const [hoveredClaim, setHoveredClaim] = useState<string | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLoading(true);
     api
       .timeline()
-      .then((d) => {
-        setData(d);
-        setError(null);
-      })
+      .then((d) => { setData(d); setError(null); })
       .catch((e: Error) => setError(e.message))
       .finally(() => setLoading(false));
   }, []);
 
-  /* ---- D3 render ------------------------------------------------- */
+  const grouped = useMemo(() => {
+    if (!data) return new Map<string, TimelineClaimEntry[]>();
+    return groupByDomain(data.claims);
+  }, [data]);
 
-  const render = useCallback(() => {
-    if (!data || !svgRef.current || !containerRef.current) return;
+  // Sort domains by claim count descending
+  const sortedDomains = useMemo(() => {
+    return [...grouped.entries()].sort((a, b) => b[1].length - a[1].length);
+  }, [grouped]);
 
-    const claims = data.claims;
-    const capabilities = data.capabilities;
-
-    /* Dimensions --------------------------------------------------- */
-    const containerWidth = containerRef.current.clientWidth;
-    const width = Math.max(containerWidth, 800);
-    const bodyHeight = Math.max(claims.length * ROW_HEIGHT, MIN_SVG_HEIGHT - MARGIN.top - MARGIN.bottom);
-    const height = MARGIN.top + bodyHeight + MARGIN.bottom;
-
-    /* Scales -------------------------------------------------------- */
-    const xDomain: [Date, Date] = [new Date(MIN_YEAR, 0, 1), new Date(MAX_YEAR, 11, 31)];
-
-    const xScale = d3
-      .scaleTime()
-      .domain(xDomain)
-      .range([MARGIN.left, width - MARGIN.right]);
-
-    /* Clear previous render ---------------------------------------- */
-    const svg = d3.select(svgRef.current);
-    svg.selectAll("*").remove();
-
-    svg
-      .attr("width", width)
-      .attr("height", height)
-      .style("background", "#030712"); // gray-950
-
-    /* Defs for clip path ------------------------------------------- */
-    svg
-      .append("defs")
-      .append("clipPath")
-      .attr("id", "timeline-clip")
-      .append("rect")
-      .attr("x", MARGIN.left)
-      .attr("y", 0)
-      .attr("width", width - MARGIN.left - MARGIN.right)
-      .attr("height", height);
-
-    /* Groups ------------------------------------------------------- */
-    const gMain = svg.append("g").attr("clip-path", "url(#timeline-clip)");
-    const gLabels = svg.append("g"); // not clipped
-    const gAxis = svg.append("g");
-
-    /* X axis ------------------------------------------------------- */
-    const xAxis = d3
-      .axisBottom(xScale)
-      .ticks(d3.timeYear.every(1))
-      .tickFormat((d) => d3.timeFormat("%Y")(d as Date));
-
-    gAxis
-      .attr("transform", `translate(0,${MARGIN.top + bodyHeight})`)
-      .call(xAxis)
-      .call((g) => {
-        g.select(".domain").attr("stroke", "#374151"); // gray-700
-        g.selectAll(".tick line").attr("stroke", "#374151");
-        g.selectAll(".tick text").attr("fill", "#9ca3af").attr("font-size", 11);
-      });
-
-    /* Horizontal gridlines ----------------------------------------- */
-    const yearTicks = xScale.ticks(d3.timeYear.every(1)!);
-    gMain
-      .selectAll(".vgrid")
-      .data(yearTicks)
-      .join("line")
-      .attr("class", "vgrid")
-      .attr("x1", (d) => xScale(d))
-      .attr("x2", (d) => xScale(d))
-      .attr("y1", MARGIN.top)
-      .attr("y2", MARGIN.top + bodyHeight)
-      .attr("stroke", "#1f2937") // gray-800
-      .attr("stroke-width", 0.5);
-
-    /* Row zebra stripes -------------------------------------------- */
-    gMain
-      .selectAll(".row-bg")
-      .data(claims)
-      .join("rect")
-      .attr("class", "row-bg")
-      .attr("x", MARGIN.left)
-      .attr("y", (_, i) => MARGIN.top + i * ROW_HEIGHT)
-      .attr("width", width - MARGIN.left - MARGIN.right)
-      .attr("height", ROW_HEIGHT)
-      .attr("fill", (_, i) => (i % 2 === 0 ? "#0a0f1a" : "#030712"))
-      .attr("cursor", "pointer")
-      .on("click", (_, d) => onSelectClaim(d.id));
-
-    /* Claim bar segments ------------------------------------------- */
-    const domainEnd = xDomain[1];
-
-    claims.forEach((claim, rowIdx) => {
-      const segments = buildSegments(claim, domainEnd);
-      const y = MARGIN.top + rowIdx * ROW_HEIGHT + (ROW_HEIGHT - BAR_HEIGHT) / 2;
-
-      gMain
-        .selectAll(`.seg-${rowIdx}`)
-        .data(segments)
-        .join("rect")
-        .attr("class", `seg seg-${rowIdx}`)
-        .attr("x", (d) => xScale(d.start))
-        .attr("y", y)
-        .attr("width", (d) => Math.max(xScale(d.end) - xScale(d.start), 2))
-        .attr("height", BAR_HEIGHT)
-        .attr("rx", 3)
-        .attr("ry", 3)
-        .attr("fill", (d) => STATE_COLORS[d.state] || "#6b7280")
-        .attr("opacity", 0.85)
-        .attr("cursor", "pointer")
-        .on("click", () => onSelectClaim(claim.id))
-        .on("mouseenter", function (event, d) {
-          d3.select(this).attr("opacity", 1).attr("stroke", "#fff").attr("stroke-width", 1);
-          showTooltip(event, claim, d.state, d.start, d.end);
-        })
-        .on("mousemove", (event) => moveTooltip(event))
-        .on("mouseleave", function () {
-          d3.select(this).attr("opacity", 0.85).attr("stroke", "none");
-          hideTooltip();
-        });
+  const toggleDomain = useCallback((domain: string) => {
+    setExpandedDomains((prev) => {
+      const next = new Set(prev);
+      if (next.has(domain)) next.delete(domain);
+      else next.add(domain);
+      return next;
     });
+  }, []);
 
-    /* Left labels -------------------------------------------------- */
-    gLabels
-      .selectAll(".claim-label")
-      .data(claims)
-      .join("text")
-      .attr("class", "claim-label")
-      .attr("x", MARGIN.left - 8)
-      .attr("y", (_, i) => MARGIN.top + i * ROW_HEIGHT + ROW_HEIGHT / 2)
-      .attr("text-anchor", "end")
-      .attr("dominant-baseline", "central")
-      .attr("fill", "#d1d5db") // gray-300
-      .attr("font-size", 11)
-      .text((d) => truncate(d.subject, 28))
-      .attr("cursor", "pointer")
-      .on("click", (_, d) => onSelectClaim(d.id))
-      .on("mouseenter", function () {
-        d3.select(this).attr("fill", "#f9fafb");
-      })
-      .on("mouseleave", function () {
-        d3.select(this).attr("fill", "#d1d5db");
-      });
-
-    /* Capability vertical lines ------------------------------------ */
-    const capG = gMain
-      .selectAll(".cap-line")
-      .data(capabilities)
-      .join("g")
-      .attr("class", "cap-line");
-
-    capG
-      .append("line")
-      .attr("x1", (d) => xScale(toDate(d.available_date)))
-      .attr("x2", (d) => xScale(toDate(d.available_date)))
-      .attr("y1", MARGIN.top)
-      .attr("y2", MARGIN.top + bodyHeight)
-      .attr("stroke", "#6366f1") // indigo-500
-      .attr("stroke-width", 1)
-      .attr("stroke-dasharray", "6 3")
-      .attr("opacity", 0.5);
-
-    capG
-      .append("text")
-      .attr("x", (d) => xScale(toDate(d.available_date)))
-      .attr("y", MARGIN.top - 8)
-      .attr("text-anchor", "start")
-      .attr("transform", (d) => {
-        const cx = xScale(toDate(d.available_date));
-        return `rotate(-45, ${cx}, ${MARGIN.top - 8})`;
-      })
-      .attr("fill", "#818cf8") // indigo-400
-      .attr("font-size", 9)
-      .attr("font-weight", 500)
-      .text((d) => truncate(d.name, 30));
-
-    /* Zoom / pan --------------------------------------------------- */
-    const zoom = d3
-      .zoom<SVGSVGElement, unknown>()
-      .scaleExtent([0.5, 8])
-      .translateExtent([
-        [0, 0],
-        [width, height],
-      ])
-      .extent([
-        [MARGIN.left, 0],
-        [width - MARGIN.right, height],
-      ])
-      .on("zoom", (event) => {
-        const newX = event.transform.rescaleX(xScale);
-
-        /* Update axis */
-        gAxis.call(
-          xAxis.scale(newX) as unknown as (
-            selection: d3.Selection<SVGGElement, unknown, null, undefined>,
-          ) => void,
-        );
-        gAxis.call((g) => {
-          g.select(".domain").attr("stroke", "#374151");
-          g.selectAll(".tick line").attr("stroke", "#374151");
-          g.selectAll(".tick text").attr("fill", "#9ca3af").attr("font-size", 11);
-        });
-
-        /* Update gridlines */
-        const newTicks = newX.ticks(d3.timeYear.every(1)!);
-        gMain
-          .selectAll<SVGLineElement, Date>(".vgrid")
-          .data(newTicks)
-          .join("line")
-          .attr("class", "vgrid")
-          .attr("x1", (d) => newX(d))
-          .attr("x2", (d) => newX(d))
-          .attr("y1", MARGIN.top)
-          .attr("y2", MARGIN.top + bodyHeight)
-          .attr("stroke", "#1f2937")
-          .attr("stroke-width", 0.5);
-
-        /* Update claim segments */
-        claims.forEach((claim, rowIdx) => {
-          const segments = buildSegments(claim, domainEnd);
-          gMain.selectAll<SVGRectElement, (typeof segments)[0]>(`.seg-${rowIdx}`).each(function (d, i) {
-            const seg = segments[i];
-            if (!seg) return;
-            d3.select(this)
-              .attr("x", newX(seg.start))
-              .attr("width", Math.max(newX(seg.end) - newX(seg.start), 2));
-          });
-        });
-
-        /* Update capability lines */
-        gMain
-          .selectAll<SVGGElement, (typeof capabilities)[0]>(".cap-line")
-          .each(function (d) {
-            const cx = newX(toDate(d.available_date));
-            d3.select(this).select("line").attr("x1", cx).attr("x2", cx);
-            d3.select(this)
-              .select("text")
-              .attr("x", cx)
-              .attr("transform", `rotate(-45, ${cx}, ${MARGIN.top - 8})`);
-          });
-      });
-
-    svg.call(zoom);
-
-    /* ---- Tooltip helpers ----------------------------------------- */
-
-    function showTooltip(
-      event: MouseEvent,
-      claim: TimelineClaimEntry,
-      state: string,
-      start: Date,
-      end: Date,
-    ) {
-      const tip = tooltipRef.current;
-      if (!tip) return;
-
-      const fmt = d3.timeFormat("%b %Y");
-      tip.innerHTML = `
-        <div class="font-medium text-white mb-1">${claim.subject}</div>
-        <div class="text-gray-400 text-[10px] mb-1">${claim.predicate} ${claim.object}</div>
-        <div class="flex items-center gap-1.5 mb-0.5">
-          <span class="inline-block w-2 h-2 rounded-full" style="background:${STATE_COLORS[state] || "#6b7280"}"></span>
-          <span style="color:${STATE_COLORS[state] || "#6b7280"}">${STATE_LABELS[state] || state}</span>
-        </div>
-        <div class="text-gray-500 text-[10px]">${fmt(start)} \u2013 ${fmt(end)}</div>
-      `;
-      tip.style.display = "block";
-      moveTooltip(event);
-    }
-
-    function moveTooltip(event: MouseEvent) {
-      const tip = tooltipRef.current;
-      const container = containerRef.current;
-      if (!tip || !container) return;
-      const rect = container.getBoundingClientRect();
-      const x = event.clientX - rect.left + 12;
-      const y = event.clientY - rect.top - 10;
-      tip.style.left = `${x}px`;
-      tip.style.top = `${y}px`;
-    }
-
-    function hideTooltip() {
-      const tip = tooltipRef.current;
-      if (tip) tip.style.display = "none";
-    }
-  }, [data, onSelectClaim]);
-
-  /* Re-render on data change and on window resize */
-  useEffect(() => {
-    render();
-
-    const onResize = () => render();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, [render]);
-
-  /* ---- Legend ---------------------------------------------------- */
-
-  const legendStates = [
-    "vacuous",
-    "speculative",
-    "testable",
-    "tested",
-    "confirmed",
-    "refuted",
-    "qualified",
-    "retracted",
-  ];
-
-  /* ---------------------------------------------------------------- */
-  /*  JSX                                                              */
-  /* ---------------------------------------------------------------- */
+  /** Convert a year to a percentage position. */
+  const yearToPercent = useCallback((year: number): number => {
+    return ((year - MIN_YEAR) / YEAR_RANGE) * 100;
+  }, []);
 
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96 text-sm text-gray-500">
-        Loading timeline data...
+        Loading timeline...
       </div>
     );
   }
 
-  if (error) {
+  if (error || !data) {
     return (
       <div className="flex items-center justify-center h-96 text-sm text-red-400">
-        Failed to load timeline: {error}
+        Failed to load: {error}
       </div>
     );
+  }
+
+  // Capability events grouped by year for markers
+  const capsByYear = new Map<number, typeof data.capabilities>();
+  for (const cap of data.capabilities) {
+    const yr = toYear(cap.available_date);
+    if (!capsByYear.has(yr)) capsByYear.set(yr, []);
+    capsByYear.get(yr)!.push(cap);
   }
 
   return (
-    <div className="relative w-full" ref={containerRef}>
-      {/* Legend */}
-      <div className="flex flex-wrap items-center gap-3 px-4 py-2 bg-gray-950 border-b border-gray-800">
-        <span className="text-[11px] text-gray-500 font-medium mr-1">States:</span>
-        {legendStates.map((s) => (
-          <div key={s} className="flex items-center gap-1">
-            <span
-              className="inline-block w-2.5 h-2.5 rounded-sm"
-              style={{ backgroundColor: STATE_COLORS[s] }}
-            />
+    <div className="flex flex-col h-full bg-[#030712] text-gray-200" ref={containerRef}>
+      {/* Legend bar */}
+      <div className="flex flex-wrap items-center gap-3 px-4 py-2.5 border-b border-gray-800 flex-shrink-0">
+        <span className="text-[10px] uppercase tracking-wider text-gray-500 mr-1">Final state:</span>
+        {["confirmed", "qualified", "refuted"].map((s) => (
+          <div key={s} className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: STATE_COLORS[s] }} />
             <span className="text-[11px] text-gray-400">{STATE_LABELS[s]}</span>
           </div>
         ))}
-        <span className="ml-4 flex items-center gap-1">
-          <span className="inline-block w-4 border-t border-dashed border-indigo-500" />
+        <span className="ml-3 text-[10px] uppercase tracking-wider text-gray-500 mr-1">Lifecycle:</span>
+        {["vacuous", "speculative", "testable", "tested"].map((s) => (
+          <div key={s} className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: STATE_COLORS[s] }} />
+            <span className="text-[11px] text-gray-400">{STATE_LABELS[s]}</span>
+          </div>
+        ))}
+        <span className="ml-3 flex items-center gap-1.5">
+          <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
           <span className="text-[11px] text-gray-500">Capability event</span>
         </span>
       </div>
 
-      {/* SVG canvas */}
-      <div className="overflow-x-auto overflow-y-auto" style={{ maxHeight: "80vh" }}>
-        <svg ref={svgRef} className="block" />
-      </div>
+      {/* Main timeline area */}
+      <div className="flex-1 overflow-y-auto overflow-x-hidden min-h-0">
+        {/* Year axis header */}
+        <div className="sticky top-0 z-10 bg-[#030712] border-b border-gray-800">
+          <div className="flex">
+            {/* Domain label column */}
+            <div className="w-[180px] flex-shrink-0" />
+            {/* Timeline axis */}
+            <div className="flex-1 relative h-7">
+              {/* Decade markers */}
+              {[1970, 1980, 1990, 2000, 2010, 2020].map((decade) => (
+                <span
+                  key={decade}
+                  className="absolute text-[10px] text-gray-500 tabular-nums -translate-x-1/2"
+                  style={{ left: `${yearToPercent(decade)}%`, top: 6 }}
+                >
+                  {decade}
+                </span>
+              ))}
+              {/* Capability event dots */}
+              {[...capsByYear.entries()].map(([yr, caps]) => (
+                <div
+                  key={yr}
+                  className="absolute -translate-x-1/2 group"
+                  style={{ left: `${yearToPercent(yr)}%`, top: 0 }}
+                >
+                  <span className="block w-1.5 h-1.5 rounded-full bg-indigo-400/60 mt-1" />
+                  <div className="hidden group-hover:block absolute top-4 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap rounded bg-gray-800 border border-gray-700 px-2 py-1 text-[10px] text-gray-300 shadow-lg">
+                    {caps.map((cap) => (
+                      <div key={cap.id}>{cap.name}</div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
 
-      {/* Tooltip */}
-      <div
-        ref={tooltipRef}
-        className="absolute pointer-events-none z-50 hidden rounded-md border border-gray-700 bg-gray-900 px-3 py-2 text-xs shadow-lg"
-        style={{ maxWidth: 300 }}
-      />
+        {/* Domain swimlanes */}
+        {sortedDomains.map(([domain, claims]) => {
+          const isExpanded = expandedDomains.has(domain);
+          const domainColor = SECTOR_COLORS[domain] ?? "#6b7280";
+
+          return (
+            <div key={domain} className="border-b border-gray-800/50">
+              {/* Domain header row */}
+              <div className="flex items-stretch">
+                {/* Domain label */}
+                <button
+                  onClick={() => toggleDomain(domain)}
+                  className="w-[180px] flex-shrink-0 flex items-center gap-2 px-3 py-2 hover:bg-gray-800/30 transition-colors text-left"
+                >
+                  <span className="text-gray-500">
+                    {isExpanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+                  </span>
+                  <span
+                    className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+                    style={{ backgroundColor: domainColor }}
+                  />
+                  <span className="text-xs text-gray-300 capitalize truncate">
+                    {domain.replace(/_/g, " ")}
+                  </span>
+                  <span className="text-[10px] text-gray-600 ml-auto tabular-nums">
+                    {claims.length}
+                  </span>
+                </button>
+
+                {/* Collapsed: summary bar showing all claims as stacked segments */}
+                {!isExpanded && (
+                  <div className="flex-1 relative py-2 pr-2">
+                    <div className="relative h-5 bg-gray-900/50 rounded overflow-hidden">
+                      {claims.map((c) => {
+                        const startYr = claimStartYear(c);
+                        const endYr = c.landmark_year ?? MAX_YEAR;
+                        const left = yearToPercent(startYr);
+                        const width = yearToPercent(endYr) - left;
+                        return (
+                          <button
+                            key={c.id}
+                            onClick={() => onSelectClaim(c.id)}
+                            onMouseEnter={() => setHoveredClaim(c.id)}
+                            onMouseLeave={() => setHoveredClaim(null)}
+                            className="absolute top-0.5 h-4 rounded-sm transition-opacity"
+                            style={{
+                              left: `${left}%`,
+                              width: `${Math.max(width, 0.5)}%`,
+                              backgroundColor: finalStateColor(c),
+                              opacity: hoveredClaim === c.id ? 1 : 0.6,
+                            }}
+                            title={`${c.subject} ${c.predicate} ${c.object}`}
+                          />
+                        );
+                      })}
+                      {/* Decade gridlines */}
+                      {[1970, 1980, 1990, 2000, 2010, 2020].map((d) => (
+                        <div
+                          key={d}
+                          className="absolute top-0 h-full w-px bg-gray-700/30"
+                          style={{ left: `${yearToPercent(d)}%` }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Expanded: individual claim rows */}
+              {isExpanded && (
+                <div className="bg-gray-950/50">
+                  {claims.map((c) => {
+                    const segments = buildSegmentsFromHistory(c);
+                    return (
+                      <div key={c.id} className="flex items-stretch border-t border-gray-800/20">
+                        {/* Claim label */}
+                        <button
+                          onClick={() => onSelectClaim(c.id)}
+                          className="w-[180px] flex-shrink-0 px-3 pl-8 py-1.5 text-left hover:bg-gray-800/30 transition-colors"
+                        >
+                          <div className="text-[11px] text-gray-300 truncate" title={c.subject}>
+                            {c.subject}
+                          </div>
+                          <div className="flex items-center gap-1.5 mt-0.5">
+                            <span
+                              className="inline-block px-1.5 py-px rounded text-[9px] font-medium"
+                              style={{
+                                backgroundColor: finalStateColor(c) + "22",
+                                color: finalStateColor(c),
+                              }}
+                            >
+                              {STATE_LABELS[c.epistemic_state] ?? c.epistemic_state}
+                            </span>
+                            {c.landmark_trial && (
+                              <span className="text-[9px] text-gray-600 truncate">
+                                {c.landmark_trial}
+                              </span>
+                            )}
+                          </div>
+                        </button>
+
+                        {/* Lifecycle bar */}
+                        <div className="flex-1 relative py-1.5 pr-2">
+                          <div className="relative h-5 bg-gray-900/30 rounded overflow-hidden">
+                            {segments.map((seg, idx) => {
+                              const left = yearToPercent(seg.startYear);
+                              const width = yearToPercent(seg.endYear) - left;
+                              return (
+                                <div
+                                  key={idx}
+                                  className="absolute top-0.5 h-4 rounded-sm"
+                                  style={{
+                                    left: `${left}%`,
+                                    width: `${Math.max(width, 0.3)}%`,
+                                    backgroundColor: STATE_COLORS[seg.state] ?? "#6b7280",
+                                    opacity: 0.8,
+                                  }}
+                                  title={`${STATE_LABELS[seg.state] ?? seg.state}: ${seg.startYear}-${seg.endYear}`}
+                                />
+                              );
+                            })}
+                            {/* Decade gridlines */}
+                            {[1970, 1980, 1990, 2000, 2010, 2020].map((d) => (
+                              <div
+                                key={d}
+                                className="absolute top-0 h-full w-px bg-gray-700/30"
+                                style={{ left: `${yearToPercent(d)}%` }}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
+}
+
+/** Build lifecycle segments (state + year range) from state_history. */
+function buildSegmentsFromHistory(
+  c: TimelineClaimEntry,
+): { state: string; startYear: number; endYear: number }[] {
+  const history = [...c.state_history].sort(
+    (a, b) => toYear(a.date) - toYear(b.date),
+  );
+  if (history.length === 0) return [];
+
+  const segments: { state: string; startYear: number; endYear: number }[] = [];
+  for (let i = 0; i < history.length; i++) {
+    const startYear = toYear(history[i].date);
+    const endYear = i < history.length - 1 ? toYear(history[i + 1].date) : MAX_YEAR;
+    segments.push({ state: history[i].to_state, startYear, endYear });
+  }
+  return segments;
 }

@@ -11,11 +11,11 @@ export default function TimelinePage() {
   return (
     <>
       <Nav />
-      <main className="flex-1 relative">
-        <div className="p-4">
-          <h1 className="text-lg font-semibold mb-4">Claim Timeline</h1>
-          <Timeline onSelectClaim={setSelectedClaim} />
-        </div>
+      <main
+        className="relative"
+        style={{ height: "calc(100vh - 56px)" }}
+      >
+        <Timeline onSelectClaim={setSelectedClaim} />
         <ClaimDetailPanel
           claimId={selectedClaim}
           onClose={() => setSelectedClaim(null)}

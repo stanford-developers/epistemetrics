@@ -170,6 +170,9 @@ class TimelineClaimEntry(BaseModel):
     epistemic_state: str
     state_history: list[StateTransition] = Field(default_factory=list)
     testability_date: Optional[str] = None
+    domain: Optional[str] = None
+    landmark_trial: Optional[str] = None
+    landmark_year: Optional[int] = None
 
 
 class TimelineCapabilityEntry(BaseModel):
@@ -501,6 +504,8 @@ async def timeline():
             RETURN c.id AS id, c.subject AS subject, c.predicate AS predicate,
                    c.object AS object, c.epistemic_state AS epistemic_state,
                    c.testability_date AS testability_date,
+                   c.domain AS domain, c.landmark_trial AS landmark_trial,
+                   c.landmark_year AS landmark_year,
                    transitions
         """)
         claims = []
@@ -522,6 +527,9 @@ async def timeline():
                 epistemic_state=r["epistemic_state"],
                 state_history=history,
                 testability_date=r["testability_date"],
+                domain=r.get("domain"),
+                landmark_trial=r.get("landmark_trial"),
+                landmark_year=r.get("landmark_year"),
             ))
 
         cap_result = s.run("""

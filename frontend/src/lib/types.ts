@@ -101,6 +101,9 @@ export interface TimelineClaimEntry {
   epistemic_state: string;
   state_history: StateTransition[];
   testability_date: string | null;
+  domain: string | null;
+  landmark_trial: string | null;
+  landmark_year: number | null;
 }
 
 export interface TimelineCapabilityEntry {
