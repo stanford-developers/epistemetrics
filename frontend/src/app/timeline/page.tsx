@@ -12,10 +12,12 @@ export default function TimelinePage() {
     <>
       <Nav />
       <main
-        className="relative"
+        className="flex flex-row"
         style={{ height: "calc(100vh - 56px)" }}
       >
-        <Timeline onSelectClaim={setSelectedClaim} />
+        <div className="flex-1 min-w-0 min-h-0">
+          <Timeline onSelectClaim={setSelectedClaim} />
+        </div>
         <ClaimDetailPanel
           claimId={selectedClaim}
           onClose={() => setSelectedClaim(null)}

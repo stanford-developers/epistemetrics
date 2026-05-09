@@ -31,7 +31,7 @@ export default function ClaimDetailPanel({ claimId, onClose }: Props) {
   if (!claimId) return null;
 
   return (
-    <div className="fixed right-0 top-14 bottom-0 w-[420px] bg-gray-900 border-l border-gray-800 overflow-y-auto z-40 shadow-2xl">
+    <div className="w-[420px] flex-shrink-0 bg-gray-900 border-l border-gray-800 overflow-y-auto">
       <div className="p-4">
         <div className="flex items-start justify-between mb-4">
           <h2 className="text-sm font-semibold text-gray-200">Claim Detail</h2>

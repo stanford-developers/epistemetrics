@@ -11,8 +11,11 @@ export default function TriagePage() {
   return (
     <>
       <Nav />
-      <main className="flex-1 relative">
-        <div className="p-4">
+      <main
+        className="flex flex-row"
+        style={{ height: "calc(100vh - 56px)" }}
+      >
+        <div className="flex-1 min-w-0 min-h-0 overflow-y-auto p-4">
           <h1 className="text-lg font-semibold mb-4">Brandolini Triage</h1>
           <TriageTable onSelectClaim={setSelectedClaim} />
         </div>
