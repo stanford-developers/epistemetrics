@@ -1,13 +1,13 @@
 /** Color and display constants. */
 
 export const STATE_COLORS: Record<string, string> = {
-  vacuous: "#9ca3af", // gray-400
-  speculative: "#fbbf24", // amber-400
-  testable: "#60a5fa", // blue-400
-  tested: "#34d399", // emerald-400
-  confirmed: "#059669", // emerald-600
-  refuted: "#ef4444", // red-500
-  qualified: "#f97316", // orange-500
+  vacuous: "#d1d5db", // gray-300 (lightest)
+  speculative: "#a1a1aa", // zinc-400
+  testable: "#71717a", // zinc-500
+  tested: "#52525b", // zinc-600 (darkest neutral)
+  confirmed: "#0d9488", // teal-600 (distinct from greens)
+  refuted: "#be123c", // rose-700 (distinct from red-500)
+  qualified: "#b45309", // amber-700 (distinct from orange-500)
   retracted: "#1f2937", // gray-800
 };
 

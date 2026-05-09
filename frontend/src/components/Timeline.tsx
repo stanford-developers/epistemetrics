@@ -273,7 +273,10 @@ export default function Timeline({ onSelectClaim }: Props) {
                         </button>
 
                         {/* Lifecycle bar */}
-                        <div className="flex-1 relative py-1.5 pr-2">
+                        <button
+                          onClick={() => onSelectClaim(c.id)}
+                          className="flex-1 relative py-1.5 pr-2 cursor-pointer text-left"
+                        >
                           <div className="relative h-5 bg-gray-900/30 rounded overflow-hidden">
                             {segments.map((seg, idx) => {
                               const left = yearToPercent(seg.startYear);
@@ -296,12 +299,12 @@ export default function Timeline({ onSelectClaim }: Props) {
                             {[1970, 1980, 1990, 2000, 2010, 2020].map((d) => (
                               <div
                                 key={d}
-                                className="absolute top-0 h-full w-px bg-gray-700/30"
+                                className="absolute top-0 h-full w-px bg-gray-700/30 pointer-events-none"
                                 style={{ left: `${yearToPercent(d)}%` }}
                               />
                             ))}
                           </div>
-                        </div>
+                        </button>
                       </div>
                     );
                   })}
