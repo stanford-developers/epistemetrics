@@ -13,7 +13,9 @@ import type {
   SphereResponse,
 } from "./types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+// In production, Next.js rewrites /api/* to the FastAPI backend.
+// In dev, either use the rewrite (empty string) or override with env var.
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
 async function fetchJSON<T>(path: string): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`);
