@@ -1,3 +1,5 @@
+# Build stages run natively (arm64 on Mac) to avoid QEMU issues.
+# The standalone output is pure JS, so it runs on any platform.
 FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
@@ -7,11 +9,11 @@ FROM node:22-alpine AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-# API_URL is server-side only (used by rewrites), not NEXT_PUBLIC
 ENV API_URL=http://localhost:8000
 RUN npm run build
 
-FROM node:22-alpine AS runner
+# Runner stage: target amd64 for EKS
+FROM --platform=linux/amd64 node:22-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV API_URL=http://localhost:8000
