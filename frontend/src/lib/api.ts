@@ -7,6 +7,7 @@ import type {
   BrandoliniEntry,
   TimelineResponse,
   CapabilityRecord,
+  CapabilityDetail,
   TransitionsPerYear,
   GapEntry,
   SphereResponse,
@@ -49,6 +50,9 @@ export const api = {
   timeline: () => fetchJSON<TimelineResponse>("/api/timeline"),
 
   capabilities: () => fetchJSON<CapabilityRecord[]>("/api/capabilities"),
+
+  capability: (id: string) =>
+    fetchJSON<CapabilityDetail>(`/api/capabilities/${id}`),
 
   transitions: () =>
     fetchJSON<TransitionsPerYear[]>("/api/analysis/transitions"),

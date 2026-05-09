@@ -8,6 +8,7 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 
 interface Props {
   onSelectClaim: (claimId: string) => void;
+  onSelectCapability?: (capId: string) => void;
 }
 
 /** Terminal states use distinct fill colors. */
@@ -78,7 +79,7 @@ function buildAggregateBar(claims: TimelineClaimEntry[]): {
 
 const YEAR_RANGE = MAX_YEAR - MIN_YEAR;
 
-export default function Timeline({ onSelectClaim }: Props) {
+export default function Timeline({ onSelectClaim, onSelectCapability }: Props) {
   const [data, setData] = useState<TimelineResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -185,13 +186,19 @@ export default function Timeline({ onSelectClaim }: Props) {
               {[...capsByYear.entries()].map(([yr, caps]) => (
                 <div
                   key={yr}
-                  className="absolute -translate-x-1/2 group"
-                  style={{ left: `${yearToPercent(yr)}%`, top: 0 }}
+                  className="absolute -translate-x-1/2 group cursor-pointer"
+                  style={{ left: `${yearToPercent(yr)}%`, top: 0, padding: "4px 6px" }}
                 >
-                  <span className="block w-1.5 h-1.5 rounded-full bg-indigo-400/60 mt-1" />
-                  <div className="hidden group-hover:block absolute top-4 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap rounded bg-gray-800 border border-gray-700 px-2 py-1 text-[10px] text-gray-300 shadow-lg">
+                  <span className="block w-1.5 h-1.5 rounded-full bg-indigo-400/60" />
+                  <div className="hidden group-hover:block absolute top-6 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap rounded bg-gray-800 border border-gray-700 px-1 py-0.5 text-[10px] text-gray-300 shadow-lg">
                     {caps.map((cap) => (
-                      <div key={cap.id}>{cap.name}</div>
+                      <button
+                        key={cap.id}
+                        onClick={() => onSelectCapability?.(cap.id)}
+                        className="block w-full text-left px-1.5 py-0.5 rounded hover:bg-gray-700/50 transition-colors"
+                      >
+                        {cap.name}
+                      </button>
                     ))}
                   </div>
                 </div>

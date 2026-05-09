@@ -114,6 +114,17 @@ class CapabilityOut(BaseModel):
     claim_count: int = 0
 
 
+class CapabilityDetail(BaseModel):
+    id: str
+    name: str
+    cap_type: str
+    description: str
+    available_date: str
+    source_url: Optional[str] = None
+    event_number: Optional[int] = None
+    claims_unlocked: list[ClaimSummary] = Field(default_factory=list)
+
+
 class StateTransition(BaseModel):
     date: str
     from_state: Optional[str] = None
@@ -560,6 +571,45 @@ async def list_capabilities():
             cap["claim_count"] = r["claim_count"]
             caps.append(CapabilityOut(**cap))
         return caps
+
+
+@app.get("/api/capabilities/{cap_id}", response_model=CapabilityDetail)
+async def get_capability(cap_id: str):
+    """Get capability detail with claims it unlocked (via TRANSITION edges)."""
+    with graph.driver.session() as s:
+        # Get the capability node
+        cap_result = s.run(
+            "MATCH (cap:Capability {id: $id}) RETURN cap {.*} AS cap",
+            id=cap_id,
+        )
+        cap_record = cap_result.single()
+        if not cap_record:
+            from fastapi import HTTPException
+            raise HTTPException(status_code=404, detail="Capability not found")
+        cap = dict(cap_record["cap"])
+
+        # Find claims linked via TRANSITION edges where trigger = cap_id
+        claims_result = s.run("""
+            MATCH (c:Claim)-[t:TRANSITION]->(c)
+            WHERE t.trigger = $cap_id
+            RETURN c.id AS id, c.subject AS subject, c.predicate AS predicate,
+                   c.object AS object, c.epistemic_state AS epistemic_state,
+                   c.brandolini_score AS brandolini_score,
+                   c.testability_date AS testability_date
+            ORDER BY c.subject
+        """, cap_id=cap_id)
+        claims = [ClaimSummary(**dict(r)) for r in claims_result]
+
+    return CapabilityDetail(
+        id=cap["id"],
+        name=cap["name"],
+        cap_type=cap.get("cap_type", ""),
+        description=cap.get("description", ""),
+        available_date=cap.get("available_date", ""),
+        source_url=cap.get("source_url"),
+        event_number=cap.get("event_number"),
+        claims_unlocked=claims,
+    )
 
 
 @app.get("/api/analysis/transitions", response_model=list[TransitionsPerYear])

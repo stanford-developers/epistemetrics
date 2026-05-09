@@ -52,6 +52,17 @@ export interface CapabilityRecord {
   claim_count: number;
 }
 
+export interface CapabilityDetail {
+  id: string;
+  name: string;
+  cap_type: string;
+  description: string;
+  available_date: string;
+  source_url: string | null;
+  event_number: number | null;
+  claims_unlocked: ClaimSummary[];
+}
+
 export interface ClaimDetail {
   id: string;
   subject: string;
