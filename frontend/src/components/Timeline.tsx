@@ -47,35 +47,8 @@ function groupByDomain(claims: TimelineClaimEntry[]): Map<string, TimelineClaimE
   return map;
 }
 
-/** Build aggregate bar segments for a collapsed domain row.
- *  Shows: earliest claim start -> latest landmark as a single bar,
- *  subdivided by final state proportions. */
-function buildAggregateBar(claims: TimelineClaimEntry[]): {
-  startYear: number;
-  endYear: number;
-  segments: { state: string; fraction: number }[];
-} {
-  let earliest = MAX_YEAR;
-  let latest = MIN_YEAR;
-  const stateCounts: Record<string, number> = {};
-
-  for (const c of claims) {
-    const start = claimStartYear(c);
-    const end = c.landmark_year ?? MAX_YEAR;
-    if (start < earliest) earliest = start;
-    if (end > latest) latest = end;
-    stateCounts[c.epistemic_state] = (stateCounts[c.epistemic_state] ?? 0) + 1;
-  }
-
-  // Order: confirmed, qualified, refuted (terminal first), then tested, testable, speculative, vacuous
-  const order = ["confirmed", "qualified", "refuted", "tested", "testable", "speculative", "vacuous"];
-  const total = claims.length;
-  const segments = order
-    .filter((s) => (stateCounts[s] ?? 0) > 0)
-    .map((s) => ({ state: s, fraction: stateCounts[s] / total }));
-
-  return { startYear: earliest, endYear: Math.max(latest, earliest + 1), segments };
-}
+/** Sort order for epistemic states (terminal first). */
+const STATE_ORDER = ["confirmed", "qualified", "refuted", "tested", "testable", "speculative", "vacuous"];
 
 const YEAR_RANGE = MAX_YEAR - MIN_YEAR;
 
@@ -245,10 +218,27 @@ export default function Timeline({ onSelectClaim, onSelectCapability }: Props) {
                   </span>
                 </button>
 
-                {/* Collapsed: aggregate bar with state proportions */}
+                {/* Collapsed: state chips */}
                 {!isExpanded && (
-                  <div className="flex-1 relative py-2 pr-2">
-                    <AggregateBar claims={claims} yearToPercent={yearToPercent} />
+                  <div className="flex-1 flex items-center gap-1 px-3 py-2 flex-wrap">
+                    {[...claims]
+                      .sort((a, b) =>
+                        STATE_ORDER.indexOf(a.epistemic_state) - STATE_ORDER.indexOf(b.epistemic_state)
+                      )
+                      .map((c) => {
+                        const isTerminal = TERMINAL_STATES.has(c.epistemic_state);
+                        const color = isTerminal
+                          ? TERMINAL_FILL[c.epistemic_state]
+                          : (STATE_COLORS[c.epistemic_state] ?? "#6b7280");
+                        return (
+                          <span
+                            key={c.id}
+                            className="w-2.5 h-2.5 rounded-sm"
+                            style={{ backgroundColor: color, opacity: 0.85 }}
+                            title={`${c.subject}: ${STATE_LABELS[c.epistemic_state] ?? c.epistemic_state}`}
+                          />
+                        );
+                      })}
                   </div>
                 )}
               </div>
@@ -341,59 +331,6 @@ function TerminalBadge({ state }: { state: string }) {
     >
       {STATE_LABELS[state] ?? state}
     </span>
-  );
-}
-
-/** Collapsed aggregate bar: single bar with state proportion segments. */
-function AggregateBar({
-  claims,
-  yearToPercent,
-}: {
-  claims: TimelineClaimEntry[];
-  yearToPercent: (y: number) => number;
-}) {
-  const agg = useMemo(() => buildAggregateBar(claims), [claims]);
-  const barLeft = yearToPercent(agg.startYear);
-  const barWidth = yearToPercent(agg.endYear) - barLeft;
-
-  return (
-    <div className="relative h-5 bg-gray-900/50 rounded overflow-hidden">
-      {/* State proportion segments within the aggregate bar */}
-      {(() => {
-        let offsetFraction = 0;
-        return agg.segments.map((seg) => {
-          const segLeft = barLeft + barWidth * offsetFraction;
-          const segWidth = barWidth * seg.fraction;
-          offsetFraction += seg.fraction;
-          const isTerminal = TERMINAL_STATES.has(seg.state);
-
-          return (
-            <div
-              key={seg.state}
-              className="absolute top-0.5 h-4"
-              style={{
-                left: `${segLeft}%`,
-                width: `${Math.max(segWidth, 0.3)}%`,
-                backgroundColor: isTerminal
-                  ? TERMINAL_FILL[seg.state]
-                  : (STATE_COLORS[seg.state] ?? "#6b7280"),
-                opacity: 0.7,
-              }}
-              title={`${STATE_LABELS[seg.state] ?? seg.state}: ${Math.round(seg.fraction * 100)}%`}
-            />
-          );
-        });
-      })()}
-
-      {/* Decade gridlines */}
-      {[1970, 1980, 1990, 2000, 2010, 2020].map((d) => (
-        <div
-          key={d}
-          className="absolute top-0 h-full w-px bg-gray-700/30"
-          style={{ left: `${yearToPercent(d)}%` }}
-        />
-      ))}
-    </div>
   );
 }
 
