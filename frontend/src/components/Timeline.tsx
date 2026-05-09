@@ -84,6 +84,7 @@ export default function Timeline({ onSelectClaim, onSelectCapability }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [expandedDomains, setExpandedDomains] = useState<Set<string>>(new Set());
+  const [openCapYear, setOpenCapYear] = useState<number | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -186,21 +187,35 @@ export default function Timeline({ onSelectClaim, onSelectCapability }: Props) {
               {[...capsByYear.entries()].map(([yr, caps]) => (
                 <div
                   key={yr}
-                  className="absolute -translate-x-1/2 group cursor-pointer"
+                  className="absolute -translate-x-1/2 cursor-pointer"
                   style={{ left: `${yearToPercent(yr)}%`, top: 0, padding: "4px 6px" }}
+                  onClick={() => {
+                    if (caps.length === 1) {
+                      onSelectCapability?.(caps[0].id);
+                      setOpenCapYear(null);
+                    } else {
+                      setOpenCapYear(openCapYear === yr ? null : yr);
+                    }
+                  }}
                 >
                   <span className="block w-1.5 h-1.5 rounded-full bg-indigo-400/60" />
-                  <div className="hidden group-hover:block absolute top-6 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap rounded bg-gray-800 border border-gray-700 px-1 py-0.5 text-[10px] text-gray-300 shadow-lg">
-                    {caps.map((cap) => (
-                      <button
-                        key={cap.id}
-                        onClick={() => onSelectCapability?.(cap.id)}
-                        className="block w-full text-left px-1.5 py-0.5 rounded hover:bg-gray-700/50 transition-colors"
-                      >
-                        {cap.name}
-                      </button>
-                    ))}
-                  </div>
+                  {openCapYear === yr && caps.length > 1 && (
+                    <div className="absolute top-6 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap rounded bg-gray-800 border border-gray-700 px-1 py-0.5 text-[10px] text-gray-300 shadow-lg">
+                      {caps.map((cap) => (
+                        <button
+                          key={cap.id}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSelectCapability?.(cap.id);
+                            setOpenCapYear(null);
+                          }}
+                          className="block w-full text-left px-1.5 py-0.5 rounded hover:bg-gray-700/50 transition-colors"
+                        >
+                          {cap.name}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
