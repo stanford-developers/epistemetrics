@@ -2,13 +2,23 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "@/lib/api";
-import { STATE_COLORS, STATE_LABELS, SECTOR_COLORS, MIN_YEAR, MAX_YEAR } from "@/lib/constants";
+import { STATE_COLORS, STATE_LABELS, MIN_YEAR, MAX_YEAR } from "@/lib/constants";
 import type { TimelineResponse, TimelineClaimEntry } from "@/lib/types";
 import { ChevronDown, ChevronRight } from "lucide-react";
 
 interface Props {
   onSelectClaim: (claimId: string) => void;
 }
+
+/** Terminal states get pulsing outline instead of fill. */
+const TERMINAL_STATES = new Set(["confirmed", "qualified", "refuted"]);
+
+/** Outline colors for terminal states (brighter than fill for visibility). */
+const TERMINAL_OUTLINE: Record<string, string> = {
+  confirmed: "#10b981", // emerald-500
+  qualified: "#eab308", // yellow-500
+  refuted: "#f43f5e",   // rose-500
+};
 
 /** Parse "YYYY-MM-DD" or "YYYY" to year number. */
 function toYear(s: string): number {
@@ -22,11 +32,6 @@ function claimStartYear(c: TimelineClaimEntry): number {
   return Math.min(...years);
 }
 
-/** Get the final state color for a claim's current epistemic state. */
-function finalStateColor(c: TimelineClaimEntry): string {
-  return STATE_COLORS[c.epistemic_state] ?? "#6b7280";
-}
-
 /** Group claims by domain. */
 function groupByDomain(claims: TimelineClaimEntry[]): Map<string, TimelineClaimEntry[]> {
   const map = new Map<string, TimelineClaimEntry[]>();
@@ -35,11 +40,40 @@ function groupByDomain(claims: TimelineClaimEntry[]): Map<string, TimelineClaimE
     if (!map.has(domain)) map.set(domain, []);
     map.get(domain)!.push(c);
   }
-  // Sort claims within each domain by start year
   for (const [, arr] of map) {
     arr.sort((a, b) => claimStartYear(a) - claimStartYear(b));
   }
   return map;
+}
+
+/** Build aggregate bar segments for a collapsed domain row.
+ *  Shows: earliest claim start -> latest landmark as a single bar,
+ *  subdivided by final state proportions. */
+function buildAggregateBar(claims: TimelineClaimEntry[]): {
+  startYear: number;
+  endYear: number;
+  segments: { state: string; fraction: number }[];
+} {
+  let earliest = MAX_YEAR;
+  let latest = MIN_YEAR;
+  const stateCounts: Record<string, number> = {};
+
+  for (const c of claims) {
+    const start = claimStartYear(c);
+    const end = c.landmark_year ?? MAX_YEAR;
+    if (start < earliest) earliest = start;
+    if (end > latest) latest = end;
+    stateCounts[c.epistemic_state] = (stateCounts[c.epistemic_state] ?? 0) + 1;
+  }
+
+  // Order: confirmed, qualified, refuted (terminal first), then tested, testable, speculative, vacuous
+  const order = ["confirmed", "qualified", "refuted", "tested", "testable", "speculative", "vacuous"];
+  const total = claims.length;
+  const segments = order
+    .filter((s) => (stateCounts[s] ?? 0) > 0)
+    .map((s) => ({ state: s, fraction: stateCounts[s] / total }));
+
+  return { startYear: earliest, endYear: Math.max(latest, earliest + 1), segments };
 }
 
 const YEAR_RANGE = MAX_YEAR - MIN_YEAR;
@@ -49,7 +83,6 @@ export default function Timeline({ onSelectClaim }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [expandedDomains, setExpandedDomains] = useState<Set<string>>(new Set());
-  const [hoveredClaim, setHoveredClaim] = useState<string | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -66,7 +99,6 @@ export default function Timeline({ onSelectClaim }: Props) {
     return groupByDomain(data.claims);
   }, [data]);
 
-  // Sort domains by claim count descending
   const sortedDomains = useMemo(() => {
     return [...grouped.entries()].sort((a, b) => b[1].length - a[1].length);
   }, [grouped]);
@@ -80,7 +112,6 @@ export default function Timeline({ onSelectClaim }: Props) {
     });
   }, []);
 
-  /** Convert a year to a percentage position. */
   const yearToPercent = useCallback((year: number): number => {
     return ((year - MIN_YEAR) / YEAR_RANGE) * 100;
   }, []);
@@ -101,7 +132,6 @@ export default function Timeline({ onSelectClaim }: Props) {
     );
   }
 
-  // Capability events grouped by year for markers
   const capsByYear = new Map<number, typeof data.capabilities>();
   for (const cap of data.capabilities) {
     const yr = toYear(cap.available_date);
@@ -113,15 +143,21 @@ export default function Timeline({ onSelectClaim }: Props) {
     <div className="flex flex-col h-full bg-[#030712] text-gray-200" ref={containerRef}>
       {/* Legend bar */}
       <div className="flex flex-wrap items-center gap-3 px-4 py-2.5 border-b border-gray-800 flex-shrink-0">
-        <span className="text-[10px] uppercase tracking-wider text-gray-500 mr-1">Final state:</span>
-        {["confirmed", "qualified", "refuted"].map((s) => (
+        <span className="text-[10px] uppercase tracking-wider text-gray-500 mr-1">Outcome:</span>
+        {(["confirmed", "qualified", "refuted"] as const).map((s) => (
           <div key={s} className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: STATE_COLORS[s] }} />
+            <span
+              className="w-2.5 h-2.5 rounded-sm border-2 animate-pulse"
+              style={{
+                borderColor: TERMINAL_OUTLINE[s],
+                backgroundColor: "transparent",
+              }}
+            />
             <span className="text-[11px] text-gray-400">{STATE_LABELS[s]}</span>
           </div>
         ))}
-        <span className="ml-3 text-[10px] uppercase tracking-wider text-gray-500 mr-1">Lifecycle:</span>
-        {["vacuous", "speculative", "testable", "tested"].map((s) => (
+        <span className="ml-3 text-[10px] uppercase tracking-wider text-gray-500 mr-1">Progression:</span>
+        {(["vacuous", "speculative", "testable", "tested"] as const).map((s) => (
           <div key={s} className="flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: STATE_COLORS[s] }} />
             <span className="text-[11px] text-gray-400">{STATE_LABELS[s]}</span>
@@ -138,11 +174,8 @@ export default function Timeline({ onSelectClaim }: Props) {
         {/* Year axis header */}
         <div className="sticky top-0 z-10 bg-[#030712] border-b border-gray-800">
           <div className="flex">
-            {/* Domain label column */}
             <div className="w-[180px] flex-shrink-0" />
-            {/* Timeline axis */}
             <div className="flex-1 relative h-7">
-              {/* Decade markers */}
               {[1970, 1980, 1990, 2000, 2010, 2020].map((decade) => (
                 <span
                   key={decade}
@@ -152,7 +185,6 @@ export default function Timeline({ onSelectClaim }: Props) {
                   {decade}
                 </span>
               ))}
-              {/* Capability event dots */}
               {[...capsByYear.entries()].map(([yr, caps]) => (
                 <div
                   key={yr}
@@ -174,13 +206,11 @@ export default function Timeline({ onSelectClaim }: Props) {
         {/* Domain swimlanes */}
         {sortedDomains.map(([domain, claims]) => {
           const isExpanded = expandedDomains.has(domain);
-          const domainColor = SECTOR_COLORS[domain] ?? "#6b7280";
 
           return (
             <div key={domain} className="border-b border-gray-800/50">
               {/* Domain header row */}
               <div className="flex items-stretch">
-                {/* Domain label */}
                 <button
                   onClick={() => toggleDomain(domain)}
                   className="w-[180px] flex-shrink-0 flex items-center gap-2 px-3 py-2 hover:bg-gray-800/30 transition-colors text-left"
@@ -188,10 +218,6 @@ export default function Timeline({ onSelectClaim }: Props) {
                   <span className="text-gray-500">
                     {isExpanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
                   </span>
-                  <span
-                    className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-                    style={{ backgroundColor: domainColor }}
-                  />
                   <span className="text-xs text-gray-300 capitalize truncate">
                     {domain.replace(/_/g, " ")}
                   </span>
@@ -200,41 +226,10 @@ export default function Timeline({ onSelectClaim }: Props) {
                   </span>
                 </button>
 
-                {/* Collapsed: summary bar showing all claims as stacked segments */}
+                {/* Collapsed: aggregate bar with state proportions */}
                 {!isExpanded && (
                   <div className="flex-1 relative py-2 pr-2">
-                    <div className="relative h-5 bg-gray-900/50 rounded overflow-hidden">
-                      {claims.map((c) => {
-                        const startYr = claimStartYear(c);
-                        const endYr = c.landmark_year ?? MAX_YEAR;
-                        const left = yearToPercent(startYr);
-                        const width = yearToPercent(endYr) - left;
-                        return (
-                          <button
-                            key={c.id}
-                            onClick={() => onSelectClaim(c.id)}
-                            onMouseEnter={() => setHoveredClaim(c.id)}
-                            onMouseLeave={() => setHoveredClaim(null)}
-                            className="absolute top-0.5 h-4 rounded-sm transition-opacity"
-                            style={{
-                              left: `${left}%`,
-                              width: `${Math.max(width, 0.5)}%`,
-                              backgroundColor: finalStateColor(c),
-                              opacity: hoveredClaim === c.id ? 1 : 0.6,
-                            }}
-                            title={`${c.subject} ${c.predicate} ${c.object}`}
-                          />
-                        );
-                      })}
-                      {/* Decade gridlines */}
-                      {[1970, 1980, 1990, 2000, 2010, 2020].map((d) => (
-                        <div
-                          key={d}
-                          className="absolute top-0 h-full w-px bg-gray-700/30"
-                          style={{ left: `${yearToPercent(d)}%` }}
-                        />
-                      ))}
-                    </div>
+                    <AggregateBar claims={claims} yearToPercent={yearToPercent} />
                   </div>
                 )}
               </div>
@@ -246,7 +241,6 @@ export default function Timeline({ onSelectClaim }: Props) {
                     const segments = buildSegmentsFromHistory(c);
                     return (
                       <div key={c.id} className="flex items-stretch border-t border-gray-800/20">
-                        {/* Claim label */}
                         <button
                           onClick={() => onSelectClaim(c.id)}
                           className="w-[180px] flex-shrink-0 px-3 pl-8 py-1.5 text-left hover:bg-gray-800/30 transition-colors"
@@ -255,15 +249,7 @@ export default function Timeline({ onSelectClaim }: Props) {
                             {c.subject}
                           </div>
                           <div className="flex items-center gap-1.5 mt-0.5">
-                            <span
-                              className="inline-block px-1.5 py-px rounded text-[9px] font-medium"
-                              style={{
-                                backgroundColor: finalStateColor(c) + "22",
-                                color: finalStateColor(c),
-                              }}
-                            >
-                              {STATE_LABELS[c.epistemic_state] ?? c.epistemic_state}
-                            </span>
+                            <TerminalBadge state={c.epistemic_state} />
                             {c.landmark_trial && (
                               <span className="text-[9px] text-gray-600 truncate">
                                 {c.landmark_trial}
@@ -272,7 +258,6 @@ export default function Timeline({ onSelectClaim }: Props) {
                           </div>
                         </button>
 
-                        {/* Lifecycle bar */}
                         <button
                           onClick={() => onSelectClaim(c.id)}
                           className="flex-1 relative py-1.5 pr-2 cursor-pointer text-left"
@@ -281,21 +266,31 @@ export default function Timeline({ onSelectClaim }: Props) {
                             {segments.map((seg, idx) => {
                               const left = yearToPercent(seg.startYear);
                               const width = yearToPercent(seg.endYear) - left;
+                              const isTerminal = TERMINAL_STATES.has(seg.state);
+                              const outlineColor = TERMINAL_OUTLINE[seg.state];
+
                               return (
                                 <div
                                   key={idx}
-                                  className="absolute top-0.5 h-4 rounded-sm"
+                                  className={`absolute top-0.5 h-4 rounded-sm ${isTerminal ? "animate-pulse" : ""}`}
                                   style={{
                                     left: `${left}%`,
                                     width: `${Math.max(width, 0.3)}%`,
-                                    backgroundColor: STATE_COLORS[seg.state] ?? "#6b7280",
-                                    opacity: 0.8,
+                                    ...(isTerminal
+                                      ? {
+                                          backgroundColor: "transparent",
+                                          border: `2px solid ${outlineColor}`,
+                                          boxShadow: `0 0 6px ${outlineColor}40`,
+                                        }
+                                      : {
+                                          backgroundColor: STATE_COLORS[seg.state] ?? "#6b7280",
+                                          opacity: 0.8,
+                                        }),
                                   }}
                                   title={`${STATE_LABELS[seg.state] ?? seg.state}: ${seg.startYear}-${seg.endYear}`}
                                 />
                               );
                             })}
-                            {/* Decade gridlines */}
                             {[1970, 1980, 1990, 2000, 2010, 2020].map((d) => (
                               <div
                                 key={d}
@@ -314,6 +309,108 @@ export default function Timeline({ onSelectClaim }: Props) {
           );
         })}
       </div>
+
+      {/* Pulse animation keyframes */}
+      <style jsx>{`
+        @keyframes outline-pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.5; }
+        }
+      `}</style>
+    </div>
+  );
+}
+
+/** Small badge for terminal states: outline style with pulse. */
+function TerminalBadge({ state }: { state: string }) {
+  const isTerminal = TERMINAL_STATES.has(state);
+  const outlineColor = TERMINAL_OUTLINE[state];
+  const fillColor = STATE_COLORS[state];
+
+  if (isTerminal) {
+    return (
+      <span
+        className="inline-block px-1.5 py-px rounded text-[9px] font-medium animate-pulse"
+        style={{
+          border: `1.5px solid ${outlineColor}`,
+          color: outlineColor,
+          backgroundColor: "transparent",
+        }}
+      >
+        {STATE_LABELS[state] ?? state}
+      </span>
+    );
+  }
+
+  return (
+    <span
+      className="inline-block px-1.5 py-px rounded text-[9px] font-medium"
+      style={{
+        backgroundColor: fillColor + "22",
+        color: fillColor,
+      }}
+    >
+      {STATE_LABELS[state] ?? state}
+    </span>
+  );
+}
+
+/** Collapsed aggregate bar: single bar with state proportion segments. */
+function AggregateBar({
+  claims,
+  yearToPercent,
+}: {
+  claims: TimelineClaimEntry[];
+  yearToPercent: (y: number) => number;
+}) {
+  const agg = useMemo(() => buildAggregateBar(claims), [claims]);
+  const barLeft = yearToPercent(agg.startYear);
+  const barWidth = yearToPercent(agg.endYear) - barLeft;
+
+  return (
+    <div className="relative h-5 bg-gray-900/50 rounded overflow-hidden">
+      {/* State proportion segments within the aggregate bar */}
+      {(() => {
+        let offsetFraction = 0;
+        return agg.segments.map((seg) => {
+          const segLeft = barLeft + barWidth * offsetFraction;
+          const segWidth = barWidth * seg.fraction;
+          offsetFraction += seg.fraction;
+          const isTerminal = TERMINAL_STATES.has(seg.state);
+          const outlineColor = TERMINAL_OUTLINE[seg.state];
+
+          return (
+            <div
+              key={seg.state}
+              className={`absolute top-0.5 h-4 ${isTerminal ? "animate-pulse" : ""}`}
+              style={{
+                left: `${segLeft}%`,
+                width: `${Math.max(segWidth, 0.3)}%`,
+                ...(isTerminal
+                  ? {
+                      backgroundColor: "transparent",
+                      border: `2px solid ${outlineColor}`,
+                      boxShadow: `0 0 6px ${outlineColor}40`,
+                    }
+                  : {
+                      backgroundColor: STATE_COLORS[seg.state] ?? "#6b7280",
+                      opacity: 0.7,
+                    }),
+              }}
+              title={`${STATE_LABELS[seg.state] ?? seg.state}: ${Math.round(seg.fraction * 100)}%`}
+            />
+          );
+        });
+      })()}
+
+      {/* Decade gridlines */}
+      {[1970, 1980, 1990, 2000, 2010, 2020].map((d) => (
+        <div
+          key={d}
+          className="absolute top-0 h-full w-px bg-gray-700/30"
+          style={{ left: `${yearToPercent(d)}%` }}
+        />
+      ))}
     </div>
   );
 }
