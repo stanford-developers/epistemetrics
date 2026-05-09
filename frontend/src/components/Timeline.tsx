@@ -10,11 +10,11 @@ interface Props {
   onSelectClaim: (claimId: string) => void;
 }
 
-/** Terminal states get pulsing outline instead of fill. */
+/** Terminal states use distinct fill colors. */
 const TERMINAL_STATES = new Set(["confirmed", "qualified", "refuted"]);
 
-/** Outline colors for terminal states (brighter than fill for visibility). */
-const TERMINAL_OUTLINE: Record<string, string> = {
+/** Fill colors for terminal states. */
+const TERMINAL_FILL: Record<string, string> = {
   confirmed: "#10b981", // emerald-500
   qualified: "#eab308", // yellow-500
   refuted: "#f43f5e",   // rose-500
@@ -147,11 +147,8 @@ export default function Timeline({ onSelectClaim }: Props) {
         {(["confirmed", "qualified", "refuted"] as const).map((s) => (
           <div key={s} className="flex items-center gap-1.5">
             <span
-              className="w-2.5 h-2.5 rounded-sm border-2"
-              style={{
-                borderColor: TERMINAL_OUTLINE[s],
-                backgroundColor: "transparent",
-              }}
+              className="w-2.5 h-2.5 rounded-sm"
+              style={{ backgroundColor: TERMINAL_FILL[s] }}
             />
             <span className="text-[11px] text-gray-400">{STATE_LABELS[s]}</span>
           </div>
@@ -267,7 +264,6 @@ export default function Timeline({ onSelectClaim }: Props) {
                               const left = yearToPercent(seg.startYear);
                               const width = yearToPercent(seg.endYear) - left;
                               const isTerminal = TERMINAL_STATES.has(seg.state);
-                              const outlineColor = TERMINAL_OUTLINE[seg.state];
 
                               return (
                                 <div
@@ -276,16 +272,10 @@ export default function Timeline({ onSelectClaim }: Props) {
                                   style={{
                                     left: `${left}%`,
                                     width: `${Math.max(width, 0.3)}%`,
-                                    ...(isTerminal
-                                      ? {
-                                          backgroundColor: "transparent",
-                                          border: `2px solid ${outlineColor}`,
-                                          boxShadow: `0 0 6px ${outlineColor}40`,
-                                        }
-                                      : {
-                                          backgroundColor: STATE_COLORS[seg.state] ?? "#6b7280",
-                                          opacity: 0.8,
-                                        }),
+                                    backgroundColor: isTerminal
+                                      ? TERMINAL_FILL[seg.state]
+                                      : (STATE_COLORS[seg.state] ?? "#6b7280"),
+                                    opacity: 0.8,
                                   }}
                                   title={`${STATE_LABELS[seg.state] ?? seg.state}: ${seg.startYear}-${seg.endYear}`}
                                 />
@@ -317,30 +307,14 @@ export default function Timeline({ onSelectClaim }: Props) {
 /** Small badge for terminal states: outline style with pulse. */
 function TerminalBadge({ state }: { state: string }) {
   const isTerminal = TERMINAL_STATES.has(state);
-  const outlineColor = TERMINAL_OUTLINE[state];
-  const fillColor = STATE_COLORS[state];
-
-  if (isTerminal) {
-    return (
-      <span
-        className="inline-block px-1.5 py-px rounded text-[9px] font-medium"
-        style={{
-          border: `1.5px solid ${outlineColor}`,
-          color: outlineColor,
-          backgroundColor: "transparent",
-        }}
-      >
-        {STATE_LABELS[state] ?? state}
-      </span>
-    );
-  }
+  const color = isTerminal ? TERMINAL_FILL[state] : STATE_COLORS[state];
 
   return (
     <span
       className="inline-block px-1.5 py-px rounded text-[9px] font-medium"
       style={{
-        backgroundColor: fillColor + "22",
-        color: fillColor,
+        backgroundColor: (color ?? "#6b7280") + "22",
+        color: color ?? "#6b7280",
       }}
     >
       {STATE_LABELS[state] ?? state}
@@ -370,7 +344,6 @@ function AggregateBar({
           const segWidth = barWidth * seg.fraction;
           offsetFraction += seg.fraction;
           const isTerminal = TERMINAL_STATES.has(seg.state);
-          const outlineColor = TERMINAL_OUTLINE[seg.state];
 
           return (
             <div
@@ -379,16 +352,10 @@ function AggregateBar({
               style={{
                 left: `${segLeft}%`,
                 width: `${Math.max(segWidth, 0.3)}%`,
-                ...(isTerminal
-                  ? {
-                      backgroundColor: "transparent",
-                      border: `2px solid ${outlineColor}`,
-                      boxShadow: `0 0 6px ${outlineColor}40`,
-                    }
-                  : {
-                      backgroundColor: STATE_COLORS[seg.state] ?? "#6b7280",
-                      opacity: 0.7,
-                    }),
+                backgroundColor: isTerminal
+                  ? TERMINAL_FILL[seg.state]
+                  : (STATE_COLORS[seg.state] ?? "#6b7280"),
+                opacity: 0.7,
               }}
               title={`${STATE_LABELS[seg.state] ?? seg.state}: ${Math.round(seg.fraction * 100)}%`}
             />
