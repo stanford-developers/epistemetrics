@@ -170,10 +170,28 @@ All views support click-to-detail panels showing full claim lifecycle, evidence 
 - Node.js 20+
 - Docker (for Neo4j)
 
+### Configure environment
+
+Copy `.env.example` to `.env` and populate the values before running anything. These are read by `docker compose`, the API server, and the ingest scripts:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Required | Notes |
+| --- | --- | --- |
+| `NEO4J_URI` | no | Defaults to `bolt://localhost:7687` |
+| `NEO4J_USER` | no | Defaults to `neo4j` |
+| `NEO4J_PASSWORD` | **yes** | No default; set a strong value. Used for both the Neo4j container auth and all clients. |
+| `CORS_ORIGINS` | no | Comma-separated allowed origins. Defaults to localhost; add your deployed frontend origin here. |
+| `ANTHROPIC_API_KEY` | for extraction | Only needed for claim-extraction steps |
+| `SEMANTIC_SCHOLAR_API_KEY` | no | Raises rate limits for paper enrichment |
+| `OPENALEX_EMAIL` | no | Polite-pool email for OpenAlex |
+
 ### 1. Start Neo4j
 
 ```bash
-cd /path/to/temporal-epistemic-graph
+cd /path/to/epistemetrics
 docker compose up -d
 ```
 
