@@ -13,7 +13,7 @@ from src.analysis import print_analysis_report
 
 
 def main():
-    graph = TEGraph("bolt://localhost:7687", "neo4j", "***REMOVED***")
+    graph = TEGraph.from_env()
 
     print("=" * 70)
     print("TEMPORAL EPISTEMIC GRAPH: TRANSITION COMPUTATION")

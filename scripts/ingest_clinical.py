@@ -124,7 +124,7 @@ def load_claims_and_evidence(graph: TEGraph, papers: dict[str, Paper]):
 
 
 def main():
-    graph = TEGraph("bolt://localhost:7687", "neo4j", "***REMOVED***")
+    graph = TEGraph.from_env()
 
     print("=== Clearing old graph data ===")
     graph.clear_all()

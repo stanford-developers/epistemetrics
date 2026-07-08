@@ -6,7 +6,7 @@ sys.path.insert(0, "/Users/henry/workspace/temporal-epistemic-graph")
 from src.graph import TEGraph
 
 def main():
-    g = TEGraph("bolt://localhost:7687", "neo4j", "***REMOVED***")
+    g = TEGraph.from_env()
     g.setup_schema()
     print("Schema created successfully.")
     stats = g.get_stats()

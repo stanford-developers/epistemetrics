@@ -38,7 +38,7 @@ REPORT_DIR = "/Users/henry/workspace/temporal-epistemic-graph/data/phase3"
 
 def main():
     os.makedirs(REPORT_DIR, exist_ok=True)
-    graph = TEGraph("bolt://localhost:7687", "neo4j", "***REMOVED***")
+    graph = TEGraph.from_env()
 
     print("=" * 70)
     print("PHASE 3: FEASIBILITY TRANSITION DETECTION + BRANDOLINI SCORING")

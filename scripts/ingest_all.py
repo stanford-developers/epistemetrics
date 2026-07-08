@@ -116,7 +116,7 @@ def load_claims_and_evidence(
 
 
 def main():
-    graph = TEGraph("bolt://localhost:7687", "neo4j", "***REMOVED***")
+    graph = TEGraph.from_env()
 
     print("=== Loading papers ===")
     papers = load_papers(graph, "/Users/henry/workspace/temporal-epistemic-graph/data/seed_papers.json")

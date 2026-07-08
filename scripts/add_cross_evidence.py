@@ -124,7 +124,7 @@ CROSS_EVIDENCE = [
 
 
 def main():
-    g = TEGraph("bolt://localhost:7687", "neo4j", "***REMOVED***")
+    g = TEGraph.from_env()
 
     etype_map = {
         "benchmark": EvidenceType.BENCHMARK,

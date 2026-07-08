@@ -1,5 +1,6 @@
 """Neo4j graph operations for TEG."""
 from __future__ import annotations
+import os
 from neo4j import GraphDatabase
 from .models import Claim, Paper, Evidence, Capability
 
@@ -7,6 +8,18 @@ from .models import Claim, Paper, Evidence, Capability
 class TEGraph:
     def __init__(self, uri: str, user: str, password: str):
         self.driver = GraphDatabase.driver(uri, auth=(user, password))
+
+    @classmethod
+    def from_env(cls) -> "TEGraph":
+        """Build a TEGraph from NEO4J_URI / NEO4J_USER / NEO4J_PASSWORD env vars."""
+        password = os.getenv("NEO4J_PASSWORD")
+        if not password:
+            raise RuntimeError("NEO4J_PASSWORD environment variable is required")
+        return cls(
+            os.getenv("NEO4J_URI", "bolt://localhost:7687"),
+            os.getenv("NEO4J_USER", "neo4j"),
+            password,
+        )
 
     def close(self):
         self.driver.close()

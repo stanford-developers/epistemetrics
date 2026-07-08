@@ -118,7 +118,7 @@ CAPABILITIES = [
 
 
 def main():
-    g = TEGraph("bolt://localhost:7687", "neo4j", "***REMOVED***")
+    g = TEGraph.from_env()
     for cap in CAPABILITIES:
         g.upsert_capability(cap)
         print(f"  Ingested: [{cap.available_date}] {cap.name}")

@@ -9,7 +9,7 @@ from collections import Counter
 
 
 def main():
-    graph = TEGraph("bolt://localhost:7687", "neo4j", "***REMOVED***")
+    graph = TEGraph.from_env()
 
     stats = graph.get_stats()
     by_state = graph.get_claims_by_state()
